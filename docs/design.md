@@ -4,6 +4,8 @@
 
 ![Price-Cut logical topology and port map](../assets/topology.svg)
 
+The [Packet Tracer workspace](../evidence/screenshots/topology-packet-tracer.png) shows the same network with its simulated clients. That capture dates from 25 December, before the trunk and spanning-tree corrections, so its link colours do not show the final port states.
+
 ## A worked example
 
 Finance PC0 used `10.10.10.66/28` during the recovery test. The web server at `10.10.10.117` sits outside that subnet, so PC0 sends the packet to its gateway, `10.10.10.65`. Under normal conditions the frame leaves SW-FINANCE on Fa0/4, crosses DIST-SW1 and reaches router subinterface Gi0/0/0.10.
@@ -45,4 +47,4 @@ DIST-SW1 Gi1/0/6 and DIST-SW2 Gi1/0/5 form the inter-switch trunk. Its native VL
 
 The redundant links protect against selected access-link interruptions. A router outage, loss of the only router trunk or failure of the server switch would affect services beyond the scope of these tests.
 
-[Inspect the eight device snapshots](../configs/README.md) · [See test results](verification.md)
+[Inspect the eight device snapshots](../configs/README.md) · [See test results](verification.md) · [Review the security gaps](security.md)
