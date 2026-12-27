@@ -1,0 +1,21 @@
+source_segment,source_client_ipv4,destination_segment,destination_client_ipv4,protocol,expected_policy,observed_status,sent,received,deny_rule_matches,acl,sequence,test_date_local
+Finance,10.10.10.67,HR,10.10.10.98,ICMP echo,deny,blocked,4,0,4,FINANCE_IN,20,2026-12-25
+Finance,10.10.10.67,Sales,10.10.10.2,ICMP echo,deny,blocked,4,0,4,FINANCE_IN,30,2026-12-26
+Finance,10.10.10.67,Admin,10.10.10.83,ICMP echo,deny,blocked,4,0,4,FINANCE_IN,40,2026-12-26
+Finance,10.10.10.67,Wireless,192.168.221.2,ICMP echo,deny,blocked,4,0,4,FINANCE_IN,50,2026-12-26
+HR,10.10.10.98,Finance,10.10.10.67,ICMP echo,deny,blocked,4,0,4,HR_IN,20,2026-12-26
+HR,10.10.10.98,Sales,10.10.10.2,ICMP echo,deny,blocked,4,0,4,HR_IN,30,2026-12-26
+HR,10.10.10.98,Admin,10.10.10.83,ICMP echo,deny,blocked,4,0,4,HR_IN,40,2026-12-26
+HR,10.10.10.98,Wireless,192.168.221.2,ICMP echo,deny,blocked,4,0,4,HR_IN,50,2026-12-26
+Sales,10.10.10.2,Finance,10.10.10.67,ICMP echo,deny,blocked,4,0,4,SALES_IN,20,2026-12-26
+Sales,10.10.10.2,HR,10.10.10.98,ICMP echo,deny,blocked,4,0,4,SALES_IN,30,2026-12-26
+Sales,10.10.10.2,Admin,10.10.10.83,ICMP echo,deny,blocked,4,0,4,SALES_IN,40,2026-12-26
+Sales,10.10.10.2,Wireless,192.168.221.2,ICMP echo,deny,blocked,4,0,4,SALES_IN,50,2026-12-26
+Admin,10.10.10.83,Finance,10.10.10.67,ICMP echo,deny,blocked,4,0,4,ADMIN_IN,20,2026-12-26
+Admin,10.10.10.83,HR,10.10.10.98,ICMP echo,deny,blocked,4,0,4,ADMIN_IN,30,2026-12-26
+Admin,10.10.10.83,Sales,10.10.10.2,ICMP echo,deny,blocked,4,0,4,ADMIN_IN,40,2026-12-26
+Admin,10.10.10.83,Wireless,192.168.221.2,ICMP echo,deny,blocked,4,0,4,ADMIN_IN,50,2026-12-26
+Wireless,192.168.221.2,Finance,10.10.10.67,ICMP echo,deny,blocked,4,0,4,WIRELESS_IN,20,2026-12-26
+Wireless,192.168.221.2,HR,10.10.10.98,ICMP echo,deny,blocked,4,0,4,WIRELESS_IN,30,2026-12-26
+Wireless,192.168.221.2,Sales,10.10.10.2,ICMP echo,deny,blocked,4,0,4,WIRELESS_IN,40,2026-12-26
+Wireless,192.168.221.2,Admin,10.10.10.83,ICMP echo,deny,blocked,4,0,4,WIRELESS_IN,50,2026-12-26

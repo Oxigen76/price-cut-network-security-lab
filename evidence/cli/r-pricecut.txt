@@ -1,0 +1,81 @@
+R-Pricecut#show ip interface brief
+Interface                 IP-Address       OK? Method Status                Protocol
+GigabitEthernet0/0/0      unassigned       YES unset  up                    up
+GigabitEthernet0/0/0.10   10.10.10.65      YES manual up                    up
+GigabitEthernet0/0/0.20   10.10.10.97      YES manual up                    up
+GigabitEthernet0/0/0.30   10.10.10.1       YES manual up                    up
+GigabitEthernet0/0/0.40   10.10.10.81      YES manual up                    up
+GigabitEthernet0/0/0.50   192.168.221.1    YES manual up                    up
+GigabitEthernet0/0/1      10.10.10.113     YES manual up                    up
+GigabitEthernet0/0/2      unassigned       YES unset  administratively down down
+Vlan1                     unassigned       YES unset  administratively down down
+R-Pricecut#
+
+R-Pricecut#
+
+R-Pricecut#show access-lists
+Extended IP access list FINANCE_IN
+    10 permit udp any eq bootpc any eq bootps (4 match(es))
+    20 deny ip 10.10.10.64 0.0.0.15 10.10.10.96 0.0.0.15
+    30 deny ip 10.10.10.64 0.0.0.15 10.10.10.0 0.0.0.63
+    40 deny ip 10.10.10.64 0.0.0.15 10.10.10.80 0.0.0.15
+    50 deny ip 10.10.10.64 0.0.0.15 192.168.221.0 0.0.0.255
+    60 permit ip 10.10.10.64 0.0.0.15 any (24 match(es))
+Extended IP access list HR_IN
+    10 permit udp any eq bootpc any eq bootps (6 match(es))
+    20 deny ip 10.10.10.96 0.0.0.15 10.10.10.64 0.0.0.15
+    30 deny ip 10.10.10.96 0.0.0.15 10.10.10.0 0.0.0.63
+    40 deny ip 10.10.10.96 0.0.0.15 10.10.10.80 0.0.0.15
+    50 deny ip 10.10.10.96 0.0.0.15 192.168.221.0 0.0.0.255
+    60 permit ip 10.10.10.96 0.0.0.15 any (24 match(es))
+Extended IP access list SALES_IN
+    10 permit udp any eq bootpc any eq bootps (2 match(es))
+    20 deny ip 10.10.10.0 0.0.0.63 10.10.10.64 0.0.0.15
+    30 deny ip 10.10.10.0 0.0.0.63 10.10.10.96 0.0.0.15
+    40 deny ip 10.10.10.0 0.0.0.63 10.10.10.80 0.0.0.15
+    50 deny ip 10.10.10.0 0.0.0.63 192.168.221.0 0.0.0.255
+    60 permit ip 10.10.10.0 0.0.0.63 any (24 match(es))
+Extended IP access list ADMIN_IN
+    10 permit udp any eq bootpc any eq bootps (4 match(es))
+    20 deny ip 10.10.10.80 0.0.0.15 10.10.10.64 0.0.0.15
+    30 deny ip 10.10.10.80 0.0.0.15 10.10.10.96 0.0.0.15
+    40 deny ip 10.10.10.80 0.0.0.15 10.10.10.0 0.0.0.63
+    50 deny ip 10.10.10.80 0.0.0.15 192.168.221.0 0.0.0.255
+    60 permit ip 10.10.10.80 0.0.0.15 any (16 match(es))
+Extended IP access list WIRELESS_IN
+    10 permit udp any eq bootpc any eq bootps (6 match(es))
+    20 deny ip 192.168.221.0 0.0.0.255 10.10.10.64 0.0.0.15
+    30 deny ip 192.168.221.0 0.0.0.255 10.10.10.96 0.0.0.15
+    40 deny ip 192.168.221.0 0.0.0.255 10.10.10.0 0.0.0.63
+    50 deny ip 192.168.221.0 0.0.0.255 10.10.10.80 0.0.0.15
+    60 permit ip 192.168.221.0 0.0.0.255 any (28 match(es))
+R-Pricecut#
+
+R-Pricecut#show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is not set
+
+     10.0.0.0/8 is variably subnetted, 10 subnets, 3 masks
+C       10.10.10.0/26 is directly connected, GigabitEthernet0/0/0.30
+L       10.10.10.1/32 is directly connected, GigabitEthernet0/0/0.30
+C       10.10.10.64/28 is directly connected, GigabitEthernet0/0/0.10
+L       10.10.10.65/32 is directly connected, GigabitEthernet0/0/0.10
+C       10.10.10.80/28 is directly connected, GigabitEthernet0/0/0.40
+L       10.10.10.81/32 is directly connected, GigabitEthernet0/0/0.40
+C       10.10.10.96/28 is directly connected, GigabitEthernet0/0/0.20
+L       10.10.10.97/32 is directly connected, GigabitEthernet0/0/0.20
+C       10.10.10.112/28 is directly connected, GigabitEthernet0/0/1
+L       10.10.10.113/32 is directly connected, GigabitEthernet0/0/1
+     192.168.221.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.221.0/24 is directly connected, GigabitEthernet0/0/0.50
+L       192.168.221.1/32 is directly connected, GigabitEthernet0/0/0.50
+R-Pricecut#
+
+R-Pricecut#

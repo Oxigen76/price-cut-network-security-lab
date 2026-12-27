@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="552" viewBox="0 0 1100 552" role="img"><title>IPv4 ICMP isolation tests. All twenty cross-segment directions blocked.</title><rect width="100%" height="100%" fill="#f5f9fc"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="36" y="40" text-anchor="start" font-size="16" font-weight="700" letter-spacing="2" fill="#06796d">02   /   SEGMENT ISOLATION</text>
+<text x="36" y="83" text-anchor="start" font-size="34" font-weight="700" letter-spacing="0" fill="#112740">Which clients could reach another segment?</text>
+<text x="36" y="120" text-anchor="start" font-size="20" font-weight="400" letter-spacing="0" fill="#48637a">Rows show the source. Columns show the destination. Each test sent four echo requests.</text>
+<text x="262" y="170" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Finance</text>
+<text x="440" y="170" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">HR</text>
+<text x="618" y="170" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Sales</text>
+<text x="796" y="170" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Admin</text>
+<text x="974" y="170" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Wireless</text>
+<text x="36" y="222" text-anchor="start" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Finance</text>
+<rect x="178" y="189" width="168" height="51" rx="7" fill="#e6edf2" stroke="none" stroke-width="1.6"/>
+<text x="262" y="222" text-anchor="middle" font-size="22" font-weight="500" letter-spacing="0" fill="#48637a">—</text>
+<rect x="356" y="189" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="440" y="222" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="534" y="189" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="618" y="222" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="712" y="189" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="796" y="222" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="890" y="189" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="974" y="222" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<text x="36" y="282" text-anchor="start" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">HR</text>
+<rect x="178" y="249" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="262" y="282" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="356" y="249" width="168" height="51" rx="7" fill="#e6edf2" stroke="none" stroke-width="1.6"/>
+<text x="440" y="282" text-anchor="middle" font-size="22" font-weight="500" letter-spacing="0" fill="#48637a">—</text>
+<rect x="534" y="249" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="618" y="282" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="712" y="249" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="796" y="282" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="890" y="249" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="974" y="282" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<text x="36" y="342" text-anchor="start" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Sales</text>
+<rect x="178" y="309" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="262" y="342" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="356" y="309" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="440" y="342" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="534" y="309" width="168" height="51" rx="7" fill="#e6edf2" stroke="none" stroke-width="1.6"/>
+<text x="618" y="342" text-anchor="middle" font-size="22" font-weight="500" letter-spacing="0" fill="#48637a">—</text>
+<rect x="712" y="309" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="796" y="342" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="890" y="309" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="974" y="342" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<text x="36" y="402" text-anchor="start" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Admin</text>
+<rect x="178" y="369" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="262" y="402" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="356" y="369" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="440" y="402" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="534" y="369" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="618" y="402" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="712" y="369" width="168" height="51" rx="7" fill="#e6edf2" stroke="none" stroke-width="1.6"/>
+<text x="796" y="402" text-anchor="middle" font-size="22" font-weight="500" letter-spacing="0" fill="#48637a">—</text>
+<rect x="890" y="369" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="974" y="402" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<text x="36" y="462" text-anchor="start" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Wireless</text>
+<rect x="178" y="429" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="262" y="462" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="356" y="429" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="440" y="462" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="534" y="429" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="618" y="462" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="712" y="429" width="168" height="51" rx="7" fill="#d9f4eb" stroke="none" stroke-width="1.6"/>
+<text x="796" y="462" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="0" fill="#075f50">Blocked</text>
+<rect x="890" y="429" width="168" height="51" rx="7" fill="#e6edf2" stroke="none" stroke-width="1.6"/>
+<text x="974" y="462" text-anchor="middle" font-size="22" font-weight="500" letter-spacing="0" fill="#48637a">—</text>
+<text x="36" y="525" text-anchor="start" font-size="21" font-weight="700" letter-spacing="0" fill="#06796d">20 of 20 directions blocked</text>
+<text x="1060" y="525" text-anchor="end" font-size="18" font-weight="500" letter-spacing="0" fill="#48637a">—   Same segment excluded     /     25–26 Dec 2026</text>
+</g></svg>

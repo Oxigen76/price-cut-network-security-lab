@@ -1,0 +1,8 @@
+.DS_Store
+*.pkt
+*.pka
+*.pcap*
+*.zip
+.env*
+*.key
+*.pem

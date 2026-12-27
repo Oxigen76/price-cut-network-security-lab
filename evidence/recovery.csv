@@ -1,0 +1,16 @@
+segment,vlan,client,client_ipv4,gateway_ipv4,server_ipv4,phase,primary_port,alternate_port,active_root_port,root_path_cost,gateway_sent,gateway_received,gateway_lost,server_sent,server_received,server_lost,traffic_result,evidence,note
+Wireless,50,Tablet PC0,192.168.221.2,192.168.221.1,10.10.10.117,before,Fa0/4,Fa0/6,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,captured,First web ping returned 3 of 4. Table shows the repeat.
+Wireless,50,Tablet PC0,192.168.221.2,192.168.221.1,10.10.10.117,alternate_path,Fa0/4,Fa0/6,Fa0/6,23,4,4,0,4,4,0,successful_after_stabilisation,captured,
+Wireless,50,Tablet PC0,192.168.221.2,192.168.221.1,10.10.10.117,restored,Fa0/4,Fa0/6,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,captured,
+Admin,40,PC7,10.10.10.82,10.10.10.81,10.10.10.117,before,Fa0/4,Fa0/6,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,captured,
+Admin,40,PC7,10.10.10.82,10.10.10.81,10.10.10.117,alternate_path,Fa0/4,Fa0/6,Fa0/6,23,4,4,0,4,4,0,successful_after_stabilisation,captured,
+Admin,40,PC7,10.10.10.82,10.10.10.81,10.10.10.117,restored,Fa0/4,Fa0/6,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,reported,
+Finance,10,PC0,10.10.10.66,10.10.10.65,10.10.10.117,before,Fa0/4,Fa0/5,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,captured,
+Finance,10,PC0,10.10.10.66,10.10.10.65,10.10.10.117,alternate_path,Fa0/4,Fa0/5,Fa0/5,23,4,4,0,4,4,0,successful_after_stabilisation,captured,
+Finance,10,PC0,10.10.10.66,10.10.10.65,10.10.10.117,restored,Fa0/4,Fa0/5,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,reported,
+HR,20,PC3,10.10.10.98,10.10.10.97,10.10.10.117,before,Fa0/4,Fa0/5,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,captured,
+HR,20,PC3,10.10.10.98,10.10.10.97,10.10.10.117,alternate_path,Fa0/4,Fa0/5,Fa0/5,23,4,4,0,4,4,0,successful_after_stabilisation,captured,
+HR,20,PC3,10.10.10.98,10.10.10.97,10.10.10.117,restored,Fa0/4,Fa0/5,Fa0/4,19,,,,,,,successful_after_stabilisation,reported,No counts in the original report. See separate PC3 results in the verification notes.
+Sales,30,PC4,10.10.10.2,10.10.10.1,10.10.10.117,before,Fa0/4,Fa0/5,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,captured,
+Sales,30,PC4,10.10.10.2,10.10.10.1,10.10.10.117,alternate_path,Fa0/4,Fa0/5,Fa0/5,23,4,4,0,4,4,0,successful_after_stabilisation,captured,
+Sales,30,PC4,10.10.10.2,10.10.10.1,10.10.10.117,restored,Fa0/4,Fa0/5,Fa0/4,19,4,4,0,4,4,0,successful_after_stabilisation,reported,

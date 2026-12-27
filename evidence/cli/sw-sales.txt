@@ -1,0 +1,71 @@
+Switch#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gig0/1, Gig0/2
+10   Finance                          active
+20   HR                               active
+30   Sales                            active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+                                                Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17, Fa0/18, Fa0/19, Fa0/20
+                                                Fa0/21, Fa0/22, Fa0/23
+40   Admin                            active
+50   Wireless                         active    Fa0/24
+1002 fddi-default                     active
+1003 token-ring-default               active
+1004 fddinet-default                  active
+1005 trnet-default                    active
+Switch#show interfaces status
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        connected    30         a-full  a-100 10/100BaseTX
+Fa0/2                        connected    30         a-full  a-100 10/100BaseTX
+Fa0/3                        connected    30         a-full  a-100 10/100BaseTX
+Fa0/4                        connected    30         a-full  a-100 10/100BaseTX
+Fa0/5                        connected    30         a-full  a-100 10/100BaseTX
+Fa0/6                        notconnect   30         auto    auto  10/100BaseTX
+Fa0/7                        notconnect   30         auto    auto  10/100BaseTX
+Fa0/8                        notconnect   30         auto    auto  10/100BaseTX
+Fa0/9                        notconnect   30         auto    auto  10/100BaseTX
+Fa0/10                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/11                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/12                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/13                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/14                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/15                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/16                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/17                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/18                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/19                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/20                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/21                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/22                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/23                       notconnect   30         auto    auto  10/100BaseTX
+Fa0/24                       notconnect   50         auto    auto  10/100BaseTX
+Gig0/1                       notconnect   trunk      auto    auto  10/100/1000BaseTX
+Gig0/2                       notconnect   trunk      auto    auto  10/100/1000BaseTX
+
+Switch#show spanning-tree vlan 30
+VLAN0030
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32798
+             Address     0001.4281.B360
+             Cost        19
+             Port        4(FastEthernet0/4)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32798  (priority 32768 sys-id-ext 30)
+             Address     0090.21C2.4ECA
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/4            Root FWD 19        128.4    P2p
+Fa0/5            Altn BLK 19        128.5    P2p
+
+Switch#

@@ -1,0 +1,10 @@
+test_id,client,operation,file,simulator_bytes,result,role,stage
+F01,PC7 Admin,upload,ftp-test.txt,146,passed,upload allowed,before default account removal
+F02,PC0 Finance,download and visual content check,ftp-test.txt,146,passed,read only,before default account removal
+F03,PC0 Finance,upload separate local file,finance-upload-test.txt,51,denied as expected,read only,before default account removal
+F04,PC3 HR,download and visual content check,ftp-test.txt,146,passed,read only,before default account removal
+F05,PC4 Sales,download and visual content check,ftp-test.txt,146,passed,read only,before default account removal
+F06,Tablet PC0 wireless,download and visual content check,ftp-test.txt,146,passed,read only,before default account removal
+F07,PC0 Finance,new-session login,,,rejected as expected,removed default,after default account removal
+F08,PC0 Finance,new-session download,ftp-test.txt,146,passed,read only,after default account removal
+F09,PC7 Admin,new-session upload,ftp-test.txt,146,passed,upload allowed,after default account removal

@@ -1,0 +1,60 @@
+Switch>enable
+Switch#show interfaces trunk
+
+Port        Mode         Encapsulation  Status        Native vlan
+Gig1/0/4    on           802.1q         trunking      1
+Gig1/0/5    on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Gig1/0/4    40,50
+Gig1/0/5    10,20,30,40,50
+
+Port        Vlans allowed and active in management domain
+Gig1/0/4    40,50
+Gig1/0/5    10,20,30,40,50
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Gig1/0/4    40,50
+Gig1/0/5    10,20,30,40,50
+
+Switch#show spanning-tree vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32778
+             Address     0001.4281.B360
+             Cost        4
+             Port        5(GigabitEthernet1/0/5)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     0004.9A4E.8329
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/1          Desg FWD 19        128.1    P2p
+Gi1/0/5          Root FWD 4         128.5    P2p
+
+Switch#show spanning-tree vlan 50
+
+VLAN0050
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32818
+             Address     0001.4281.B360
+             Cost        4
+             Port        5(GigabitEthernet1/0/5)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)
+             Address     0004.9A4E.8329
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Gi1/0/4          Desg FWD 19        128.4    P2p
+Gi1/0/5          Root FWD 4         128.5    P2p
+
+Switch#

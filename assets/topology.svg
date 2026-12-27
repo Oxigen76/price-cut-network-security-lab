@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="752" viewBox="0 0 1120 752" role="img"><title>Price-Cut logical topology. One router, a separate server switch and four dual-connected access switches.</title><rect width="100%" height="100%" fill="#f5f9fc"/><g font-family="Arial, Helvetica, sans-serif">
+<text x="35" y="40" text-anchor="start" font-size="16" font-weight="700" letter-spacing="2" fill="#06796d">01   /   NETWORK DESIGN</text>
+<text x="35" y="82" text-anchor="start" font-size="33" font-weight="700" letter-spacing="0" fill="#112740">One router, two paths from each department</text>
+<path d="M168 178 V238 M300 143 H465 M715 143 H797" fill="none" stroke="#112740" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="36" y="109" width="264" height="70" rx="11" fill="#0a2034" stroke="#0a2034" stroke-width="1.6"/>
+<text x="168.0" y="139" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="white">R-Pricecut</text>
+<text x="168.0" y="164" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#bddeef">802.1Q gateways</text>
+<text x="382" y="131" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#48637a">Routed link</text>
+<rect x="465" y="109" width="250" height="70" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="590.0" y="139" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Server switch</text>
+<text x="590.0" y="164" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">10.10.10.112/28</text>
+<rect x="797" y="109" width="287" height="70" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="940.5" y="139" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Shared services</text>
+<text x="940.5" y="164" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">DNS · Web · Mail · IoT / FTP</text>
+<text x="183" y="213" text-anchor="start" font-size="15" font-weight="600" letter-spacing="0" fill="#48637a">802.1Q</text>
+<path d="M300 268 H820" fill="none" stroke="#112740" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="416" y="247" width="288" height="36" rx="0" fill="#f5f9fc" stroke="none" stroke-width="1.6"/>
+<text x="560" y="274" text-anchor="middle" font-size="18" font-weight="600" letter-spacing="0" fill="#112740">VLANs 10 · 20 · 30 · 40 · 50</text>
+<rect x="36" y="233" width="264" height="70" rx="11" fill="#e0f7f0" stroke="#63b8a4" stroke-width="1.6"/>
+<text x="168.0" y="263" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#06796d">DIST-SW1</text>
+<text x="168.0" y="288" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#06796d">Primary path</text>
+<rect x="820" y="233" width="264" height="70" rx="11" fill="#e9f1ff" stroke="#8eb3de" stroke-width="1.6"/>
+<text x="952.0" y="263" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#2265ae">DIST-SW2</text>
+<text x="952.0" y="288" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#2265ae">Alternate path</text>
+<path d="M168 303 V611" fill="none" stroke="#06796d" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M952 303 V611" fill="none" stroke="#2265ae" stroke-width="3" stroke-dasharray="8 7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M168 347H413" fill="none" stroke="#06796d" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M707 347H952" fill="none" stroke="#2265ae" stroke-width="3" stroke-dasharray="8 7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="168" cy="347" r="6" fill="#06796d"/>
+<circle cx="952" cy="347" r="6" fill="#2265ae"/>
+<text x="292" y="337" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#06796d">Gi1/0/2  —  Fa0/4</text>
+<text x="830" y="337" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#2265ae">Fa0/5  —  Gi1/0/1</text>
+<rect x="413" y="314" width="294" height="69" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="560.0" y="344" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Finance</text>
+<text x="560.0" y="369" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">VLAN 10</text>
+<path d="M168 435H413" fill="none" stroke="#06796d" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M707 435H952" fill="none" stroke="#2265ae" stroke-width="3" stroke-dasharray="8 7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="168" cy="435" r="6" fill="#06796d"/>
+<circle cx="952" cy="435" r="6" fill="#2265ae"/>
+<text x="292" y="425" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#06796d">Gi1/0/3  —  Fa0/4</text>
+<text x="830" y="425" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#2265ae">Fa0/5  —  Gi1/0/2</text>
+<rect x="413" y="402" width="294" height="69" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="560.0" y="432" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">HR</text>
+<text x="560.0" y="457" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">VLAN 20</text>
+<path d="M168 523H413" fill="none" stroke="#06796d" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M707 523H952" fill="none" stroke="#2265ae" stroke-width="3" stroke-dasharray="8 7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="168" cy="523" r="6" fill="#06796d"/>
+<circle cx="952" cy="523" r="6" fill="#2265ae"/>
+<text x="292" y="513" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#06796d">Gi1/0/4  —  Fa0/4</text>
+<text x="830" y="513" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#2265ae">Fa0/5  —  Gi1/0/3</text>
+<rect x="413" y="490" width="294" height="69" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="560.0" y="520" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Sales</text>
+<text x="560.0" y="545" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">VLAN 30</text>
+<path d="M168 611H413" fill="none" stroke="#06796d" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M707 611H952" fill="none" stroke="#2265ae" stroke-width="3" stroke-dasharray="8 7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="168" cy="611" r="6" fill="#06796d"/>
+<circle cx="952" cy="611" r="6" fill="#2265ae"/>
+<text x="292" y="601" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#06796d">Gi1/0/5  —  Fa0/4</text>
+<text x="830" y="601" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#2265ae">Fa0/6  —  Gi1/0/4</text>
+<rect x="413" y="578" width="294" height="69" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="560.0" y="608" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Admin</text>
+<text x="560.0" y="633" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">Trunks · VLANs 40 and 50</text>
+<path d="M560 647 V674" fill="none" stroke="#112740" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="413" y="674" width="294" height="68" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="560.0" y="704" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Wireless AP</text>
+<text x="560.0" y="729" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">Admin Fa0/5  ·  VLAN 50</text>
+<text x="36" y="694" text-anchor="start" font-size="17" font-weight="700" letter-spacing="0" fill="#48637a">Normal STP state</text>
+<path d="M36 718h36" fill="none" stroke="#06796d" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="83" y="724" text-anchor="start" font-size="16" font-weight="600" letter-spacing="0" fill="#06796d">Forwarding</text>
+<path d="M200 718h36" fill="none" stroke="#2265ae" stroke-width="3" stroke-dasharray="8 7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="247" y="724" text-anchor="start" font-size="16" font-weight="600" letter-spacing="0" fill="#2265ae">Blocked</text>
+<text x="1080" y="722" text-anchor="end" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">STP roles at the access switches.</text>
+</g></svg>

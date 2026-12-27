@@ -1,0 +1,54 @@
+[Price-Cut](../README.md) / Project retrospective
+
+# What I learned from Price-Cut
+
+The most useful change in my approach was to decide what evidence would answer a question before running the next test. Three examples changed how I read network results.
+
+### A timeout needs an explanation
+
+At first glance the isolation test and a routing fault can produce the same result. I used both the client output and the router’s matching deny counter. For Finance to HR, four unanswered requests lined up with four matches on the expected rule. This made it possible to explain why that particular test passed. I also kept a separate check for shared services, since blocking every destination would have defeated the purpose of the network.
+
+### A spare cable is only part of recovery
+
+The Finance access port was in the wrong VLAN on one end. Correcting that mismatch fixed the configuration, but a gateway ping could still travel over the healthy primary link. Following the switch from Fa0/4 to Fa0/5 and back showed how the path changed. That is why the recovery record includes the active port alongside the packet count.
+
+### Reaching a server and using it are separate checks
+
+Finance could read a shared file, yet its [upload failed with a permissions error](ftp.md). The [IoT portal](iot.md) raised a related question. Seeing the window listed established registration. Comparing the portal switch with the window in the topology showed that the control actually worked. For the next version, I would test who can issue each command as well as who can reach the server.
+
+### Evidence has a time and a scope
+
+The HR command window contained three successful pairs of pings. It did not show which link was active for the last pair. I kept the original record separate from that later screenshot. The same principle applies to the wireless test that lost one reply. A clean repeat is worth recording alongside the failed attempt.
+
+## What the project adds to my portfolio
+
+| Skill | A decision I can explain | Evidence |
+|---|---|---|
+| Network design | Why separate user gateways share a router while servers use a dedicated routed interface | [Address plan](design.md#address-plan) |
+| Security validation | How to relate a denied request to the intended source and destination | [Directional tests](verification.md#isolation-between-users) |
+| Troubleshooting | Why an allowed VLAN can still take an unexpected path | [Wireless path analysis](troubleshooting.md#wireless-took-a-detour) |
+| Operational documentation | How to separate configured, observed and reported behaviour | [Device records](../configs/README.md) and [recovery register](../evidence/recovery.csv) |
+
+## What remains in the current lab
+
+| Priority | Next check | Evidence that would close it |
+|---|---|---|
+| 1 | Repeat FTP and IoT after the uplink changes | A fresh file transfer and content check, plus the registered devices visible in the portal. Verify one simulated control separately. |
+| 2 | Reopen a saved copy | Compare VLANs, trunk lists, root ports, routes and access lists with the recorded state. Repeat one allowed service check and one isolation check. |
+| 3 | Investigate intermittent wireless loss | Log the first and repeated probes, their destinations and timing. Retain failures and avoid attributing them to a cause without evidence. |
+| 4 | Review service settings | Check the resolver after reopening and verify any logging or time synchronisation claims with an actual event or timestamp. |
+| 5 | Reconcile the assignment with the model | Account for all workstation ports and document a simulated external path with explicit policy tests if internet access is included. |
+
+## From a classroom model to a physical proposal
+
+Sales illustrates the difference between address capacity and socket capacity. Its /26 provides 62 usable addresses. The scenario calls for 52 PCs and a printer, which fit alongside a gateway. The simulated switch has only 24 FastEthernet ports and currently uses two of them for uplinks. A physical design needs a second access switch or a different layout.
+
+The separate planning exercise considered a 48-port and a 24-port switch for Sales, optics at both ends of each fibre link, rack power and backup storage. A hardware subtotal would omit server specifications, subscriptions, installation and recurring costs. A complete budget would need those inputs and a site survey.
+
+## What I would change in a second version
+
+1. **Narrow server access.** Write down the required services for each segment and test both allowed and denied operations. Give infrastructure management its own policy.
+2. **Test a different failure.** The single router and its trunk to DIST-SW1 are the next dependencies to address. Design a second gateway path, then measure interruptions with continuous probes and application checks.
+3. **Separate service availability from network availability.** Test what clients experience when a service stops while the host still answers pings. Record how DNS and application recovery differ.
+
+The current evidence supports a limited claim. The sampled clients stayed isolated in the recorded ICMP tests and reached the gateway and web host after individual access-link failures. Whole-device recovery, uninterrupted sessions and full-scale capacity remain open questions.
