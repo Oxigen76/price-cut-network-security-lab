@@ -25,6 +25,8 @@ Finance first downloaded `ftp-test.txt` and opened it in the editor. The client 
 
 The simulator reported the same file size at both ends. The downloaded text was checked visually. Delete and rename were outside the test scope.
 
+The [final account screen](../evidence/screenshots/ftp-accounts.png) lists both accounts with their permissions: read, write and list for the publisher, read and list for the reader. Its placeholder passwords belong to the fictional lab. [A real password should never be shown this way](security.md#a-note-on-passwords).
+
 ## What changed after removing the default account?
 
 A [fresh session rejected the removed account](../evidence/screenshots/ftp-default-rejected.png) at the username stage. Two more sessions confirmed that the dedicated accounts could still perform their intended tasks.

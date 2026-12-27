@@ -4,9 +4,9 @@
 
 The most useful change in my approach was to decide what evidence would answer a question before running the next test. Three examples changed how I read network results.
 
-### A timeout needs an explanation
+### A failed ping needs an explanation
 
-At first glance the isolation test and a routing fault can produce the same result. I used both the client output and the router’s matching deny counter. For Finance to HR, four unanswered requests lined up with four matches on the expected rule. This made it possible to explain why that particular test passed. I also kept a separate check for shared services, since blocking every destination would have defeated the purpose of the network.
+The blocked clients did not time out. Their gateway answered with *Destination host unreachable*. A missing route can produce the same message, so the client output alone could not prove that the access list was responsible. I compared it with the router’s deny counter. For Finance to HR, [four unreachable replies](../evidence/screenshots/blocked-finance-hr.png) lined up with four matches on the expected rule. This made it possible to explain why that particular test passed. I also kept a separate check for shared services, since blocking every destination would have defeated the purpose of the network.
 
 ### A spare cable is only part of recovery
 
@@ -26,6 +26,7 @@ The HR command window contained three successful pairs of pings. It did not show
 |---|---|---|
 | Network design | Why separate user gateways share a router while servers use a dedicated routed interface | [Address plan](design.md#address-plan) |
 | Security validation | How to relate a denied request to the intended source and destination | [Directional tests](verification.md#isolation-between-users) |
+| Risk assessment | Why isolated departments are still exposed to a compromised shared device | [Security review](security.md) |
 | Troubleshooting | Why an allowed VLAN can still take an unexpected path | [Wireless path analysis](troubleshooting.md#wireless-took-a-detour) |
 | Operational documentation | How to separate configured, observed and reported behaviour | [Device records](../configs/README.md) and [recovery register](../evidence/recovery.csv) |
 
@@ -33,11 +34,12 @@ The HR command window contained three successful pairs of pings. It did not show
 
 | Priority | Next check | Evidence that would close it |
 |---|---|---|
-| 1 | Repeat FTP and IoT after the uplink changes | A fresh file transfer and content check, plus the registered devices visible in the portal. Verify one simulated control separately. |
-| 2 | Reopen a saved copy | Compare VLANs, trunk lists, root ports, routes and access lists with the recorded state. Repeat one allowed service check and one isolation check. |
-| 3 | Investigate intermittent wireless loss | Log the first and repeated probes, their destinations and timing. Retain failures and avoid attributing them to a cause without evidence. |
-| 4 | Review service settings | Check the resolver after reopening and verify any logging or time synchronisation claims with an actual event or timestamp. |
-| 5 | Reconcile the assignment with the model | Account for all workstation ports and document a simulated external path with explicit policy tests if internet access is included. |
+| 1 | Filter traffic from the shared server subnet, then repeat the isolation matrix | The new list and its counters, a blocked attempt from a server or IoT device, all 20 user directions and working shared services. See the [security review](security.md#the-most-important-gap). |
+| 2 | Repeat FTP and IoT after the uplink changes | A fresh file transfer and content check, plus the registered devices visible in the portal. Verify one simulated control separately. |
+| 3 | Reopen a saved copy | Compare VLANs, trunk lists, root ports, routes and access lists with the recorded state. Repeat one allowed service check and one isolation check. |
+| 4 | Investigate intermittent wireless loss | Log the first and repeated probes, their destinations and timing. Retain failures and avoid attributing them to a cause without evidence. |
+| 5 | Review service settings | Check the resolver after reopening and verify any logging or time synchronisation claims with an actual event or timestamp. |
+| 6 | Reconcile the [assignment requirements](requirements.md) with the model | Account for all workstation ports and document a simulated external path with explicit policy tests if internet access is included. |
 
 ## From a classroom model to a physical proposal
 

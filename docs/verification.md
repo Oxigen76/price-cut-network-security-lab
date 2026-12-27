@@ -8,11 +8,21 @@ The simulation used one representative client per user segment. The tables retai
 
 ![Each off-diagonal cell is a blocked ICMP direction. Tests within a segment were excluded.](../assets/isolation.svg)
 
-The five clients produced 5 × 4 directed pairs. Each sent four IPv4 echo requests to a client in another segment. Each test recorded zero replies and four matches on its corresponding deny entry. The checks accumulated as the five access lists were introduced on 25–26 December. The complete matrix was not repeated after the last change.
+The five clients produced 5 × 4 directed pairs. Each sent four IPv4 echo requests to a client in another segment. None of the destinations replied. The source gateway returned *Destination host unreachable* four times, and the corresponding deny entry recorded four matches. The checks accumulated as the five access lists were introduced on 25–26 December. The complete matrix was not repeated after the last change, or after the uplink work on 27 December.
+
+| Source | Client | Client output |
+|---|---|---|
+| Finance | PC0 | [To HR](../evidence/screenshots/blocked-finance-hr.png) · [To Sales, Admin and Wireless](../evidence/screenshots/blocked-finance-others.png) |
+| HR | PC3 | [To Finance](../evidence/screenshots/blocked-hr-finance.png) · [To Sales, Admin and Wireless](../evidence/screenshots/blocked-hr-others.png) |
+| Sales | PC4 | [To Finance and HR](../evidence/screenshots/blocked-sales-finance-hr.png) · [To Admin and Wireless](../evidence/screenshots/blocked-sales-others.png) |
+| Admin | PC7 | [To Finance, HR and Sales](../evidence/screenshots/blocked-admin-departments.png) · [To Wireless](../evidence/screenshots/blocked-admin-wireless.png) |
+| Wireless | Tablet PC0 | [To all four departments](../evidence/screenshots/blocked-wireless-departments.png) |
+
+Some captures omit the window title. In those, the gateway address in each reply identifies the source segment, and the client name comes from the test session. Three captures were cropped to end after the blocked attempts.
 
 **Example.** The Finance client at `10.10.10.67` attempted to reach HR at `10.10.10.98`. In the [router configuration](../configs/r-pricecut.cfg), the Finance subinterface applies FINANCE_IN on ingress. The HR destination matches its first network deny. The [recorded counters](../evidence/screenshots/acl-counters.png) show four matches at sequence 20. The [test register](../evidence/isolation.csv) links that entry to the client result.
 
-This tests IPv4 ICMP between the sampled endpoints. It leaves other protocols, IPv6, same-segment traffic and other clients outside the measurement.
+This tests IPv4 ICMP between the sampled endpoints. It leaves other protocols, IPv6, same-segment traffic and other clients outside the measurement. It also does not cover traffic that starts from the server subnet, which [has no access list](security.md#the-most-important-gap). PC0 and PC7 had different DHCP addresses during the later recovery tests.
 
 ## Recovery after a link interruption
 
