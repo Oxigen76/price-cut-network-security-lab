@@ -1,31 +1,33 @@
 ![Price-Cut Network Security Lab · Cisco Packet Tracer](assets/banner.svg)
 
-Can staff reach shared services while their departments stay isolated? What happens if a department loses its main uplink?
+**Price-Cut** is a fictional retailer modelled in Cisco Packet Tracer 9.0.1. The lab explores how to isolate departments, restore service access after an uplink failure and restrict what a connected camera can reach.
 
-**Price-Cut** is a fictional retailer modelled in Cisco Packet Tracer 9.0.1. This academic lab uses four departments and a staff wireless network to explore both questions. It follows a packet from an access switch to the router, tests the filtering decision and traces the path when a link fails.
+[Network design](docs/design.md) · [Device configurations](configs/README.md) · [Test results](docs/verification.md) · [Security review](docs/security.md) · [Lessons and next steps](docs/lessons.md)
 
-[Requirements](docs/requirements.md) · [Network design](docs/design.md) · [Device configurations](configs/README.md) · [Test results](docs/verification.md) · [Security review](docs/security.md) · [Troubleshooting](docs/troubleshooting.md) · [Lessons and next steps](docs/lessons.md)
+## When filtering broke the IoT portal
 
-## At a glance
+The door, window and camera disappeared from the portal when the router applied the first IoT access list. A packet from the camera revealed a missing dependency on **TCP 31000**. The revised list allowed that traffic to the registration server. An FTP connection from a test PC in the same VLAN still timed out before login.
 
-- **Built:** six IPv4 subnets, inter-VLAN routing, DHCP, five access lists, redundant access uplinks and shared DNS, web, mail, FTP and IoT services.
-- **Tested:** 20 isolation directions, five uplink failures and nine FTP checks, with the results kept in CSV files.
-- **Diagnosed:** an access port in the wrong VLAN and a spanning-tree path that took a detour.
-- **Known gap:** the shared server subnet has no access list of its own. The [security review](docs/security.md) explains the risk and the planned change.
+[![The router permits camera registration traffic while an FTP connection from the test PC times out.](assets/iot-policy.svg)](docs/iot-segmentation.md)
+
+[Follow the diagnosis and retest](docs/iot-segmentation.md) · [Inspect the camera packet](evidence/screenshots/iot-camera-packet.png) · [View the router counters](evidence/screenshots/iot-counters.png)
 
 ## What the tests showed
+
+The lab uses seven IPv4 subnets and six inbound access lists. The results combine several sessions from 25–28 December 2026.
 
 | Question | Recorded result | Evidence |
 |---|---|---|
 | Could one user segment ping another? | **20 of 20 directions blocked** between five sampled clients. The router answered each attempt with *Destination host unreachable* and the matching deny rule counted four packets. | [Isolation matrix](assets/isolation.svg) · [Client results](docs/verification.md#isolation-between-users) · [Router counters](evidence/screenshots/acl-counters.png) |
 | Could clients still reach shared services? | A client in each segment resolved the web hostname. Finance and Admin exchanged email. The FTP server refused an upload from a read-only account. | [Services](docs/verification.md#shared-services) · [FTP](docs/ftp.md) · [IoT](docs/iot.md) |
 | Did the alternate path work? | In **five uplink tests**, clients could ping the gateway and web server after the alternate path stabilised. | [15 recorded phases](evidence/recovery.csv) |
+| What could the IoT test PC reach? | Two permitted ping targets replied. The gateway rejected probes to five user clients and the web host. DNS resolved after an initial timeout. | [27–28 Dec observations](evidence/server-iot.csv) |
 
 ## How the network fits together
 
-![The router connects the server switch and DIST-SW1. Each department connects to both distribution switches. Admin also carries wireless traffic.](assets/topology.svg)
+![A dedicated trunk connects the router to servers on VLAN 60 and IoT devices on VLAN 70. Each department connects to both distribution switches. Admin also carries wireless traffic.](assets/topology.svg)
 
-The router applies an inbound IPv4 access list to each user VLAN. A separate routed interface serves the shared subnet. Each department has a second uplink, but all five user segments still depend on one router and its connection to DIST-SW1. The diagram above is a simplified view. The [Packet Tracer workspace](evidence/screenshots/topology-packet-tracer.png) shows every simulated device.
+Four departments and staff wireless use VLANs 10–50. The other router trunk carries **servers on VLAN 60** and **IoT devices on VLAN 70**. Each department has a second uplink, but all five user segments still depend on one router and its link to DIST-SW1. [See the address plan and port map](docs/design.md).
 
 ## FTP file sharing and access control
 
@@ -35,15 +37,15 @@ Finance could download the file published by Admin. When Finance tried to upload
 
 [Review the permissions and transfer tests](docs/ftp.md) · [Nine recorded checks](evidence/file-transfer.csv)
 
-## IoT integration and access control
+## Earlier IoT control tests
 
-From Admin PC7, the window control changed the simulated window in the topology. The two captures show the device above its control panel.
+On 25 December, the window control on Admin PC7 opened and closed the simulated window. The two captures show the device above its control panel.
 
 | Window open | Window closed |
 |:---:|:---:|
 | [![Open window and active portal control](evidence/screenshots/iot-window-open.png)](evidence/screenshots/iot-window-open.png) | [![Closed window and inactive portal control](evidence/screenshots/iot-window-closed.png)](evidence/screenshots/iot-window-closed.png) |
 
-After filtering was applied, Admin could still see the door, window and camera. [See the camera output and what the portal test established](docs/iot.md).
+Admin could still see all three devices after the user filters were applied on 26 December. [See the original portal tests](docs/iot.md) and [the later VLAN 70 checks](docs/iot-segmentation.md).
 
 ## Why wireless traffic took a detour
 
@@ -55,7 +57,9 @@ These values are spanning-tree path costs. The lab did not measure a change in l
 
 A failed ping became useful once I could connect it to a specific rule counter. A successful ping needed context too. During the uplink tests, I checked which port was forwarding before recording a result. That gave me a way to distinguish an intended block from a broken path and to explain how traffic recovered.
 
-The next change is to filter traffic that starts from the shared server subnet. After that, I need to repeat the isolation tests, repeat FTP and IoT access on the restored topology and verify that a saved copy opens with the expected state. The larger design question is how to remove the remaining single points of failure.
+The IoT change taught me to check which connections a device actually opens before tightening a rule. The portal loaded over HTTP, yet the camera also needed a separate connection for registration.
+
+**Next step** · Reopen a saved copy and repeat the application checks. Pilot a narrower user policy in Finance, where the current rules still allow broad access towards servers and IoT devices.
 
 [Read the project retrospective and improvement plan](docs/lessons.md)
 

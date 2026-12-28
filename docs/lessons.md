@@ -2,7 +2,7 @@
 
 # What I learned from Price-Cut
 
-The most useful change in my approach was to decide what evidence would answer a question before running the next test. Three examples changed how I read network results.
+The most useful change in my approach was to decide what evidence would answer a question before running the next test. The lab changed how I read network results.
 
 ### A failed ping needs an explanation
 
@@ -16,6 +16,10 @@ The Finance access port was in the wrong VLAN on one end. Correcting that mismat
 
 Finance could read a shared file, yet its [upload failed with a permissions error](ftp.md). The [IoT portal](iot.md) raised a related question. Seeing the window listed established registration. Comparing the portal switch with the window in the topology showed that the control actually worked. For the next version, I would test who can issue each command as well as who can reach the server.
 
+### A portal can load while its devices disappear
+
+The first IoT filter allowed web traffic, yet the device list disappeared. The deny counter gave me a reason to investigate. The [camera packet](iot-segmentation.md) supplied the missing detail. It showed a separate TCP connection to port 31000 on the registration server. I would now record normal device traffic before introducing a new filter, keep a rollback copy and check both the portal and a physical action in the simulation.
+
 ### Evidence has a time and a scope
 
 The HR command window contained three successful pairs of pings. It did not show which link was active for the last pair. I kept the original record separate from that later screenshot. The same principle applies to the wireless test that lost one reply. A clean repeat is worth recording alongside the failed attempt.
@@ -24,7 +28,7 @@ The HR command window contained three successful pairs of pings. It did not show
 
 | Skill | A decision I can explain | Evidence |
 |---|---|---|
-| Network design | Why separate user gateways share a router while servers use a dedicated routed interface | [Address plan](design.md#address-plan) |
+| Network design | Why the server switch carries two VLANs on one router trunk | [Address plan](design.md#address-plan) |
 | Security validation | How to relate a denied request to the intended source and destination | [Directional tests](verification.md#isolation-between-users) |
 | Risk assessment | Why isolated departments are still exposed to a compromised shared device | [Security review](security.md) |
 | Troubleshooting | Why an allowed VLAN can still take an unexpected path | [Wireless path analysis](troubleshooting.md#wireless-took-a-detour) |
@@ -34,9 +38,9 @@ The HR command window contained three successful pairs of pings. It did not show
 
 | Priority | Next check | Evidence that would close it |
 |---|---|---|
-| 1 | Filter traffic from the shared server subnet, then repeat the isolation matrix | The new list and its counters, a blocked attempt from a server or IoT device, all 20 user directions and working shared services. See the [security review](security.md#the-most-important-gap). |
-| 2 | Repeat FTP and IoT after the uplink changes | A fresh file transfer and content check, plus the registered devices visible in the portal. Verify one simulated control separately. |
-| 3 | Reopen a saved copy | Compare VLANs, trunk lists, root ports, routes and access lists with the recorded state. Repeat one allowed service check and one isolation check. |
+| 1 | Reopen a separate saved copy and compare it with the exports | Fresh interface, route, trunk, STP and ACL records. Verify the closed test port, review the old topology label and capture the camera image after filtering. |
+| 2 | Recheck applications before changing user access | DNS, HTTP and HTTPS, Finance–Admin mail, a file transfer with content verification and a fresh portal control check. |
+| 3 | Pilot the [proposed Finance policy](security.md#proposed-finance-pilot) | Compare permitted and denied operations, observe FTP data traffic, repeat all 20 user directions and confirm registration still works. |
 | 4 | Investigate intermittent wireless loss | Log the first and repeated probes, their destinations and timing. Retain failures and avoid attributing them to a cause without evidence. |
 | 5 | Review service settings | Check the resolver after reopening and verify any logging or time synchronisation claims with an actual event or timestamp. |
 | 6 | Reconcile the [assignment requirements](requirements.md) with the model | Account for all workstation ports and document a simulated external path with explicit policy tests if internet access is included. |
@@ -53,4 +57,4 @@ The separate planning exercise considered a 48-port and a 24-port switch for Sal
 2. **Test a different failure.** The single router and its trunk to DIST-SW1 are the next dependencies to address. Design a second gateway path, then measure interruptions with continuous probes and application checks.
 3. **Separate service availability from network availability.** Test what clients experience when a service stops while the host still answers pings. Record how DNS and application recovery differ.
 
-The current evidence supports a limited claim. The sampled clients stayed isolated in the recorded ICMP tests and reached the gateway and web host after individual access-link failures. Whole-device recovery, uninterrupted sessions and full-scale capacity remain open questions.
+The IoT retest demonstrated selected restrictions from a temporary PC. Server-originated traffic and the full user policy remain open. The sampled clients stayed isolated in the recorded ICMP tests and reached the gateway and web host after individual access-link failures. Whole-device recovery, uninterrupted sessions and full-scale capacity remain open questions.

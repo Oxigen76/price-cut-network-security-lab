@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="438" viewBox="0 0 1120 438" role="img" aria-labelledby="title desc">
+<title id="title">IoT traffic at the router</title>
+<desc id="desc">The camera sent TCP traffic to port 31000 on the registration server. From the temporary PC, two ping targets replied, six were unreachable and the FTP connection timed out.</desc>
+<rect width="1120" height="438" fill="#f5f9fc"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#112740">
+<text x="36" y="42" font-size="16" fill="#06796d" font-weight="700" letter-spacing="2">03   /   IoT ACCESS CONTROL</text>
+<text x="35" y="86" font-size="34" font-weight="700">One server, two different outcomes</text>
+<g fill="none" stroke="#48637a" stroke-width="3">
+<path d="M290 216 H396 M668 216 H724 V156 H767 M724 216 V278 H767"/>
+</g>
+<path fill="#48637a" d="M396 216l-12 -7v14z M767 156l-12 -7v14z M767 278l-12 -7v14z"/>
+<g text-anchor="middle">
+<rect x="36" y="153" width="254" height="126" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="163" y="190" font-size="23" font-weight="700">IoT · VLAN 70</text>
+<text x="163" y="223" font-size="18">Camera · .131</text>
+<text x="163" y="252" font-size="18">Test PC · .133</text>
+<rect x="396" y="153" width="272" height="126" rx="11" fill="#0a2034"/>
+<text x="532" y="190" font-size="23" fill="white" font-weight="700">IOT_IN</text>
+<text x="532" y="223" font-size="18" fill="#bddeef">Inbound · Gi0/0/1.70</text>
+<text x="532" y="252" font-size="18" fill="#bddeef">9 permits · final deny</text>
+<rect x="767" y="108" width="317" height="96" rx="11" fill="#e0f7f0" stroke="#63b8a4" stroke-width="1.6"/>
+<text x="925" y="138" font-size="20" font-weight="700" fill="#056557">Registration · TCP 31000</text>
+<text x="925" y="165" font-size="17">Camera → 10.10.10.114</text>
+<text x="925" y="188" font-size="17" fill="#056557">Permitted after correction</text>
+<rect x="767" y="230" width="317" height="96" rx="11" fill="#fff0ee" stroke="#dd9994" stroke-width="1.6"/>
+<text x="925" y="260" font-size="20" font-weight="700" fill="#9f352e">FTP control · TCP 21</text>
+<text x="925" y="287" font-size="17">Test PC → 10.10.10.114</text>
+<text x="925" y="310" font-size="17" fill="#9f352e">Timed out before login</text>
+</g>
+<path d="M36 351 H1084" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="36" y="386" font-size="20" font-weight="700">ICMP from the test PC</text>
+<text x="36" y="415" font-size="18" fill="#48637a">The gateway and registration server replied. The gateway rejected probes to five user clients and the web host.</text>
+</g></svg>

@@ -22,14 +22,14 @@ The open and closed states matched the two portal commands. The door panel also 
 
 *25 December · Enabling the camera produced a simulated image. Motion detection and automated alerts were outside the test.*
 
-## Access after filtering
+## Access after user filtering
 
 On 26 December, after the inbound access lists were applied, PC7 signed in over HTTP using the server’s private IP address. All three devices appeared with green status indicators.
 
 [![PC7 portal after filtering, listing the door, window and camera](../evidence/screenshots/iot-after-acl.png)](../evidence/screenshots/iot-after-acl.png)
 
-This confirms portal access from Admin. The [router rules](../configs/r-pricecut.cfg) leave the shared subnet reachable from the other user segments too. The test does not establish exclusive Admin access. A useful follow-up is to define who should be allowed to manage IoT devices and verify the permitted and denied cases separately.
+This confirms portal access from Admin. The [router rules](../configs/r-pricecut.cfg) also permit traffic from other user segments towards the portal. The test does not establish exclusive Admin access. A useful follow-up is to define who should be allowed to manage IoT devices and verify the permitted and denied cases separately.
 
-The 26 December check covered the device list. The earlier window and camera tests were separate. Another portal and control check remains open after the 27 December uplink changes.
+The 26 December check covered the device list. The earlier window and camera tests were separate. On 27 December the [server and IoT migration](iot-segmentation.md) introduced a separate filter for the devices. After a correction, the operator reported that all three were visible and that the window moved and returned. The [last captured camera image](../evidence/screenshots/iot-before-filter.png) predates that filter.
 
 [Address plan](design.md#address-plan) · [FTP permissions](ftp.md) · [Remaining checks](lessons.md#what-remains-in-the-current-lab)

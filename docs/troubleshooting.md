@@ -2,6 +2,8 @@
 
 # Three ways a working link can mislead
 
+For the later application failure, see [why the camera disappeared after IoT filtering](iot-segmentation.md).
+
 ## A Finance port in the wrong VLAN
 
 The secondary Finance link connected SW-FINANCE Fa0/5 to DIST-SW2 Gi1/0/1. The distribution end reported access VLAN 1 while the department used VLAN 10. After correction, the port reported Finance and PC0 reached its gateway.

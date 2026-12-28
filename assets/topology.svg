@@ -1,18 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="752" viewBox="0 0 1120 752" role="img"><title>Price-Cut logical topology. One router, a separate server switch and four dual-connected access switches.</title><rect width="100%" height="100%" fill="#f5f9fc"/><g font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="850" viewBox="0 0 1120 850" role="img"><title>Price-Cut logical topology. One router, a trunk for servers and IoT and four dual-connected access switches.</title><rect width="100%" height="100%" fill="#f5f9fc"/><g font-family="Arial, Helvetica, sans-serif">
 <text x="35" y="40" text-anchor="start" font-size="16" font-weight="700" letter-spacing="2" fill="#06796d">01   /   NETWORK DESIGN</text>
 <text x="35" y="82" text-anchor="start" font-size="33" font-weight="700" letter-spacing="0" fill="#112740">One router, two paths from each department</text>
-<path d="M168 178 V238 M300 143 H465 M715 143 H797" fill="none" stroke="#112740" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="36" y="109" width="264" height="70" rx="11" fill="#0a2034" stroke="#0a2034" stroke-width="1.6"/>
-<text x="168.0" y="139" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="white">R-Pricecut</text>
-<text x="168.0" y="164" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#bddeef">802.1Q gateways</text>
-<text x="382" y="131" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="0" fill="#48637a">Routed link</text>
-<rect x="465" y="109" width="250" height="70" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
-<text x="590.0" y="139" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Server switch</text>
-<text x="590.0" y="164" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">10.10.10.112/28</text>
-<rect x="797" y="109" width="287" height="70" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
-<text x="940.5" y="139" text-anchor="middle" font-size="21" font-weight="700" letter-spacing="0" fill="#112740">Shared services</text>
-<text x="940.5" y="164" text-anchor="middle" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">DNS · Web · Mail · IoT / FTP</text>
-<text x="183" y="213" text-anchor="start" font-size="15" font-weight="600" letter-spacing="0" fill="#48637a">802.1Q</text>
+<path d="M168 194 V332 M300 194 H465 M715 194 H751 V148 H788 M751 194 V240 H788" fill="none" stroke="#112740" stroke-width="3" stroke-linejoin="round"/>
+<g text-anchor="middle" font-weight="700" fill="#112740" font-size="21">
+<rect x="36" y="157" width="264" height="74" rx="11" fill="#0a2034"/>
+<text x="168" y="188" fill="white">R-Pricecut</text>
+<text x="168" y="214" font-size="16" font-weight="400" fill="#bddeef">Seven IPv4 gateways</text>
+<text x="382" y="181" font-size="16" fill="#48637a">802.1Q trunk</text>
+<text x="382" y="219" font-size="16" fill="#48637a">VLANs 60 · 70</text>
+<rect x="465" y="157" width="250" height="74" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="590" y="188">SW-SERVERS</text>
+<text x="590" y="214" font-size="16" font-weight="400" fill="#48637a">Uplink on Gi1/0/6</text>
+<rect x="788" y="108" width="296" height="80" rx="11" fill="white" stroke="#b6ccdb" stroke-width="1.6"/>
+<text x="936" y="134">Servers · VLAN 60</text>
+<text x="936" y="157" font-size="16" font-weight="400">10.10.10.112/28</text>
+<text x="936" y="177" font-size="15" font-weight="400" fill="#48637a">DNS · Web · Mail · IoT / FTP</text>
+<rect x="788" y="200" width="296" height="80" rx="11" fill="#fff6e4" stroke="#d3a55c" stroke-width="1.6"/>
+<text x="936" y="226" fill="#854c09">IoT · VLAN 70</text>
+<text x="936" y="249" font-size="16" font-weight="400">10.10.10.128/28</text>
+<text x="936" y="269" font-size="15" font-weight="400" fill="#854c09">Door · Camera · Window</text>
+</g>
+<text x="183" y="286" font-size="16" font-weight="600" fill="#48637a">802.1Q trunk</text>
+<g transform="translate(0 98)">
 <path d="M300 268 H820" fill="none" stroke="#112740" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="416" y="247" width="288" height="36" rx="0" fill="#f5f9fc" stroke="none" stroke-width="1.6"/>
 <text x="560" y="274" text-anchor="middle" font-size="18" font-weight="600" letter-spacing="0" fill="#112740">VLANs 10 · 20 · 30 · 40 · 50</text>
@@ -70,4 +79,4 @@
 <path d="M200 718h36" fill="none" stroke="#2265ae" stroke-width="3" stroke-dasharray="8 7" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="247" y="724" text-anchor="start" font-size="16" font-weight="600" letter-spacing="0" fill="#2265ae">Blocked</text>
 <text x="1080" y="722" text-anchor="end" font-size="16" font-weight="400" letter-spacing="0" fill="#48637a">STP roles at the access switches.</text>
-</g></svg>
+</g></g></svg>

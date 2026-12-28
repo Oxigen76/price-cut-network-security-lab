@@ -2,13 +2,27 @@
 
 # What was tested
 
-The simulation used one representative client per user segment. The tables retain the difference between packet counts visible in an image and results recorded by the operator. Selected captures are included here. The CSV files retain the wider test record.
+The original isolation tests used one representative client per user segment. A separate temporary PC provided the later IoT probes. The tables retain the difference between packet counts visible in an image and results recorded by the operator. Selected captures are included here. The CSV files retain the wider test record.
+
+## Server and IoT migration
+
+**27–28 December** · [Why the camera disappeared from the portal](iot-segmentation.md) covers the first failed policy, the corrected rule and the retest.
+
+| Record | Scope | Result |
+|---|---|---|
+| I01–I05 | VLANs and pre-filter portal | Both gateways came up. Three devices received leases and the portal displayed an image. |
+| I06–I08 | Registration | The first policy disrupted registration. After the TCP 31000 exception, the operator reported three devices and a working window control. |
+| I09–I13 | Test PC in VLAN 70 | DHCP, two sets of four ping replies and DNS resolution. The first lookup showed a timeout before the answer. |
+| I14–I20 | Restricted destinations | Six ping targets returned no replies. The gateway reported each as unreachable. FTP timed out before login. |
+| I21–I23 | Counters, cleanup and save | Aggregate counters were captured and the temporary port was shut down. Reopening a saved copy remains outstanding. |
+
+The [register](../evidence/server-iot.csv) includes observations and operator reports as well as tests. The earlier user matrix and recovery checks below predate this migration.
 
 ## Isolation between users
 
 ![Each off-diagonal cell is a blocked ICMP direction. Tests within a segment were excluded.](../assets/isolation.svg)
 
-The five clients produced 5 × 4 directed pairs. Each sent four IPv4 echo requests to a client in another segment. None of the destinations replied. The source gateway returned *Destination host unreachable* four times, and the corresponding deny entry recorded four matches. The checks accumulated as the five access lists were introduced on 25–26 December. The complete matrix was not repeated after the last change, or after the uplink work on 27 December.
+The five clients produced 5 × 4 directed pairs. Each sent four IPv4 echo requests to a client in another segment. None of the destinations replied. The source gateway returned *Destination host unreachable* four times, and the corresponding deny entry recorded four matches. The checks accumulated as the five access lists were introduced on 25–26 December. The full matrix has not been repeated since the uplink changes or IoT migration.
 
 | Source | Client | Client output |
 |---|---|---|
@@ -44,7 +58,7 @@ The [15-phase register](../evidence/recovery.csv) records path cost, active port
 
 ## Shared services
 
-| Service | Evidence recorded in the simulation | Last check |
+| Service | User application evidence before the server and IoT migration | Date |
 |---|---|---|
 | DNS | One client in each segment resolved the internal web name. | 26 Dec |
 | Web | Finance loaded the internal page over HTTP and HTTPS by name following the uplink tests. Operator confirmation. | 27 Dec |
@@ -54,6 +68,6 @@ The [15-phase register](../evidence/recovery.csv) records path cost, active port
 
 The [FTP screenshots](ftp.md) show successful transfers and a refused write. The [IoT screenshots](iot.md) compare device registration, control and portal access after filtering.
 
-The [nine FTP checks](../evidence/file-transfer.csv) include expected denials and visual content checks. The read-only upload denial predates default-account removal. FTP and the IoT portal still need a fresh check following the uplink work. Ping replies from the web host establish IP reachability only.
+The [nine FTP checks](../evidence/file-transfer.csv) include expected denials and visual content checks. The read-only upload denial predates default-account removal. The subsequent [IoT checks](iot-segmentation.md) cover a different source and time. A successful user transfer and a camera image still need fresh evidence after filtering. Ping replies from the web host establish IP reachability only.
 
 [Trace the Finance recovery](troubleshooting.md) · [Open work](lessons.md)
