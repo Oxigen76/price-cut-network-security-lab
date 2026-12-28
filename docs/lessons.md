@@ -30,7 +30,7 @@ The HR command window contained three successful pairs of pings. It did not show
 |---|---|---|
 | Network design | Why the server switch carries two VLANs on one router trunk | [Address plan](design.md#address-plan) |
 | Security validation | How to relate a denied request to the intended source and destination | [Directional tests](verification.md#isolation-between-users) |
-| Risk assessment | Why isolated departments are still exposed to a compromised shared device | [Security review](security.md) |
+| Risk assessment | Why isolated departments are still exposed to a compromised shared device | [Security review](security-review.md) |
 | Troubleshooting | Why an allowed VLAN can still take an unexpected path | [Wireless path analysis](troubleshooting.md#wireless-took-a-detour) |
 | Operational documentation | How to separate configured, observed and reported behaviour | [Device records](../configs/README.md) and [recovery register](../evidence/recovery.csv) |
 
@@ -40,7 +40,7 @@ The HR command window contained three successful pairs of pings. It did not show
 |---|---|---|
 | 1 | Reopen a separate saved copy and compare it with the exports | Fresh interface, route, trunk, STP and ACL records. Verify the closed test port, review the old topology label and capture the camera image after filtering. |
 | 2 | Recheck applications before changing user access | DNS, HTTP and HTTPS, Finance–Admin mail, a file transfer with content verification and a fresh portal control check. |
-| 3 | Pilot the [proposed Finance policy](security.md#proposed-finance-pilot) | Compare permitted and denied operations, observe FTP data traffic, repeat all 20 user directions and confirm registration still works. |
+| 3 | Pilot the [proposed Finance policy](security-review.md#proposed-finance-pilot) | Compare permitted and denied operations, observe FTP data traffic, repeat all 20 user directions and confirm registration still works. |
 | 4 | Investigate intermittent wireless loss | Log the first and repeated probes, their destinations and timing. Retain failures and avoid attributing them to a cause without evidence. |
 | 5 | Review service settings | Check the resolver after reopening and verify any logging or time synchronisation claims with an actual event or timestamp. |
 | 6 | Reconcile the [assignment requirements](requirements.md) with the model | Account for all workstation ports and document a simulated external path with explicit policy tests if internet access is included. |

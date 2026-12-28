@@ -52,4 +52,4 @@ The operator reported removing the test PC. The [switch export](../configs/sw-se
 
 The filter covers IPv4 entering the router from VLAN 70. User access towards the two new VLANs still needs separate controls. The next checks are to reopen a saved copy, verify the camera image and repeat user application tests.
 
-[Security review](security.md) · [Earlier IoT controls](iot.md) · [Next steps](lessons.md#what-remains-in-the-current-lab)
+[Security review](security-review.md) · [Earlier IoT controls](iot.md) · [Next steps](lessons.md#what-remains-in-the-current-lab)

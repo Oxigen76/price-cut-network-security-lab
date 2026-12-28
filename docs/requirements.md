@@ -15,7 +15,7 @@ Price-Cut began as a university network-design case study in 2021. I later rewor
 | Use `10.10.10.0/24` for the LAN and `192.168.221.0/24` for wireless | Met | [Address plan](design.md#address-plan) |
 | 72 computers and three departmental printers | Partly met | The address plan has room for them. The simulation uses sample devices, and Sales needs more switch ports. [Capacity](lessons.md#from-a-classroom-model-to-a-physical-proposal) |
 | Availability | Partly met | Five access-uplink recovery tests passed. The router, its trunks and the server switch remain single points of failure. [Recovery](verification.md#recovery-after-a-link-interruption) |
-| Security | Partly met | The router filters traffic entering from users and IoT. Access to servers remains broad and the server VLAN has no inbound filter. [Security review](security.md) |
+| Security | Partly met | The router filters traffic entering from users and IoT. Access to servers remains broad and the server VLAN has no inbound filter. [Security review](security-review.md) |
 | Staff wireless can access the internet | Open | The lab has no external path, NAT or perimeter firewall |
 | Network monitoring | Open | Checks used device commands and rule counters. No monitoring system or central log collection was verified |
 

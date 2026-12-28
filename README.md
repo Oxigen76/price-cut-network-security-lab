@@ -2,7 +2,7 @@
 
 **Price-Cut** is a fictional retailer modelled in Cisco Packet Tracer 9.0.1. The lab explores how to isolate departments, restore service access after an uplink failure and restrict what a connected camera can reach.
 
-[Network design](docs/design.md) · [Device configurations](configs/README.md) · [Test results](docs/verification.md) · [Security review](docs/security.md) · [Lessons and next steps](docs/lessons.md)
+[Network design](docs/design.md) · [Device configurations](configs/README.md) · [Test results](docs/verification.md) · [Security review](docs/security-review.md) · [Lessons and next steps](docs/lessons.md)
 
 ## When filtering broke the IoT portal
 
@@ -65,4 +65,4 @@ The IoT change taught me to check which connections a device actually opens befo
 
 ---
 
-**Scope** · Academic simulation based on a 2021 university case study, reworked and tested in December 2026. The [requirements page](docs/requirements.md) shows what is met and what is still open. The records cover selected clients, staged tests and observed simulator behaviour. This repository contains configuration snapshots, command output and selected evidence. The simulator project and mailbox addresses are excluded. The company is fictional, and the FTP usernames and placeholder passwords shown exist only in the simulator. [Real credentials should never be published](docs/security.md#a-note-on-passwords).
+**Scope** · Academic simulation based on a 2021 university case study, reworked and tested in December 2026. The [requirements page](docs/requirements.md) shows what is met and what is still open. The records cover selected clients, staged tests and observed simulator behaviour. This repository contains configuration snapshots, command output and selected evidence. The simulator project and mailbox addresses are excluded. The company is fictional, and the FTP usernames and placeholder passwords shown exist only in the simulator. [Real credentials should never be published](docs/security-review.md#a-note-on-passwords).

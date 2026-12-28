@@ -36,7 +36,7 @@ Some captures omit the window title. In those, the gateway address in each reply
 
 **Example.** The Finance client at `10.10.10.67` attempted to reach HR at `10.10.10.98`. In the [router configuration](../configs/r-pricecut.cfg), the Finance subinterface applies FINANCE_IN on ingress. The HR destination matches its first network deny. The [recorded counters](../evidence/screenshots/acl-counters.png) show four matches at sequence 20. The [test register](../evidence/isolation.csv) links that entry to the client result.
 
-This tests IPv4 ICMP between the sampled endpoints. It leaves other protocols, IPv6, same-segment traffic and other clients outside the measurement. It also does not cover traffic that starts from the server subnet, which [has no access list](security.md#the-most-important-gap). PC0 and PC7 had different DHCP addresses during the later recovery tests.
+This tests IPv4 ICMP between the sampled endpoints. It leaves other protocols, IPv6, same-segment traffic and other clients outside the measurement. It also does not cover traffic that starts from the server subnet, which [has no access list](security-review.md#the-most-important-gap). PC0 and PC7 had different DHCP addresses during the later recovery tests.
 
 ## Recovery after a link interruption
 

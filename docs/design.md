@@ -58,4 +58,4 @@ On the other side of the router, Gi0/0/1 connects to [SW-SERVERS](../configs/sw-
 
 The redundant links protect against selected access-link interruptions. A router outage, loss of either router trunk or failure of the server switch would affect services beyond the scope of these tests.
 
-[Inspect the eight device snapshots](../configs/README.md) · [See test results](verification.md) · [Review the security gaps](security.md)
+[Inspect the eight device snapshots](../configs/README.md) · [See test results](verification.md) · [Review the security gaps](security-review.md)
