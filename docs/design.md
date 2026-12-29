@@ -26,7 +26,7 @@ The five user lists still allow broad traffic towards both server and IoT networ
 | Servers | 60 | 10.10.10.112/28 | 10.10.10.113 | Gi0/0/1.60 |
 | IoT devices | 70 | 10.10.10.128/28 | 10.10.10.129 | Gi0/0/1.70 |
 
-The [router](../configs/r-pricecut.cfg) has seven DHCP pools. Each excludes its gateway. The server pool also reserves the four static service addresses. All pools advertise the same DNS resolver. The [interface capture](../evidence/screenshots/server-iot-gateways.png) shows both new subinterfaces up. The [six-network routing table](../evidence/cli/r-pricecut.txt) predates this change. The lab has no documented external path.
+The [router](../configs/r-pricecut.cfg) has seven DHCP pools. Each excludes its gateway. The server pool also reserves the four static service addresses. All pools advertise the same DNS resolver. The [interface capture](../evidence/screenshots/server-iot-gateways.png) shows both new subinterfaces up. The [earlier routing table](../evidence/cli/r-pricecut.txt) shows six connected networks. The [29 December output](../evidence/cli/r-pricecut-2026-12-29.txt) shows seven, with separate routes for servers and IoT. The lab has no documented external path.
 
 | Server | Address | Purpose in the lab |
 |---|---|---|

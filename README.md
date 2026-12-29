@@ -14,12 +14,12 @@ The door, window and camera disappeared from the portal when the router applied 
 
 ## What the tests showed
 
-The lab uses seven IPv4 subnets and six inbound access lists. The results combine several sessions from 25–28 December 2026.
+The lab uses seven IPv4 subnets and six inbound access lists. The results combine several sessions from 25–29 December 2026.
 
 | Question | Recorded result | Evidence |
 |---|---|---|
 | Could one user segment ping another? | **20 of 20 directions blocked** between five sampled clients. The router answered each attempt with *Destination host unreachable* and the matching deny rule counted four packets. | [Isolation matrix](assets/isolation.svg) · [Client results](docs/verification.md#isolation-between-users) · [Router counters](evidence/screenshots/acl-counters.png) |
-| Could clients still reach shared services? | A client in each segment resolved the web hostname. Finance and Admin exchanged email. The FTP server refused an upload from a read-only account. | [Services](docs/verification.md#shared-services) · [FTP](docs/ftp.md) · [IoT](docs/iot.md) |
+| Could clients still reach shared services? | On **29 December**, all five clients resolved the web name. Finance opened the portal over HTTP and HTTPS, exchanged mail with Admin and downloaded a new file. | [Service checks](docs/verification.md#service-checks-on-29-december) · [FTP](docs/ftp.md) · [IoT](docs/iot.md) |
 | Did the alternate path work? | In **five uplink tests**, clients could ping the gateway and web server after the alternate path stabilised. | [15 recorded phases](evidence/recovery.csv) |
 | What could the IoT test PC reach? | Two permitted ping targets replied. The gateway rejected probes to five user clients and the web host. DNS resolved after an initial timeout. | [27–28 Dec observations](evidence/server-iot.csv) |
 
@@ -31,21 +31,23 @@ Four departments and staff wireless use VLANs 10–50. The other router trunk ca
 
 ## FTP file sharing and access control
 
-Finance could download the file published by Admin. When Finance tried to upload a separate file with the same read-only account, the server accepted the login and refused the write with **550 Permission denied**.
+On 26 December, Finance downloaded a file published by Admin. When Finance tried to upload a separate file with the same read-only account, the server accepted the login and refused the write with **550 Permission denied**.
 
 [![Finance FTP session showing a successful login and a denied upload](evidence/screenshots/ftp-write-denied.png)](evidence/screenshots/ftp-write-denied.png)
 
-[Review the permissions and transfer tests](docs/ftp.md) · [Nine recorded checks](evidence/file-transfer.csv)
+The 29 December retest confirmed the same permissions after migration. Finance downloaded the new 25-byte file, verified its contents and again received a 550 response on upload.
 
-## Earlier IoT control tests
+[Review the permissions and transfer tests](docs/ftp.md) · [26 Dec · Nine original checks](evidence/file-transfer.csv) · [29 Dec · Transfer and write refusal](docs/ftp.md#transfer-after-migration)
 
-On 25 December, the window control on Admin PC7 opened and closed the simulated window. The two captures show the device above its control panel.
+## Camera access before and after filtering
 
-| Window open | Window closed |
+The first filter interrupted device registration. Once the router allowed TCP 31000 to the registration server, Admin PC7 could again display all three devices and the camera image.
+
+| 27 Dec · Before the IoT filter | 29 Dec · After the correction |
 |:---:|:---:|
-| [![Open window and active portal control](evidence/screenshots/iot-window-open.png)](evidence/screenshots/iot-window-open.png) | [![Closed window and inactive portal control](evidence/screenshots/iot-window-closed.png)](evidence/screenshots/iot-window-closed.png) |
+| [![PC7 displays a camera image before filtering](evidence/screenshots/iot-before-filter.png)](evidence/screenshots/iot-before-filter.png) | [![PC7 shows the door, window and camera online with the camera image visible](evidence/screenshots/iot-after-filter.png)](evidence/screenshots/iot-after-filter.png) |
 
-Admin could still see all three devices after the user filters were applied on 26 December. [See the original portal tests](docs/iot.md) and [the later VLAN 70 checks](docs/iot-segmentation.md).
+The operator also tested the door and window and restored the initial device states. [Compare the original controls](docs/iot.md) · [Review the corrected policy](docs/iot-segmentation.md)
 
 ## Why wireless traffic took a detour
 
@@ -55,13 +57,38 @@ These values are spanning-tree path costs. The lab did not measure a change in l
 
 ## What I learned
 
-A failed ping became useful once I could connect it to a specific rule counter. A successful ping needed context too. During the uplink tests, I checked which port was forwarding before recording a result. That gave me a way to distinguish an intended block from a broken path and to explain how traffic recovered.
+### From a university brief to a working network
 
-The IoT change taught me to check which connections a device actually opens before tightening a rule. The portal loaded over HTTP, yet the camera also needed a separate connection for registration.
+In 2021, Price-Cut gave me a practical way to learn subnetting. Sales needed room for 52 PCs and a printer, while the smaller departments needed far fewer addresses. I could fit them into the [address plan](docs/design.md#address-plan). When I revisited the design in December 2026, I counted the physical ports. The Sales subnet had room to spare, but the switch had only 24 FastEthernet ports, two already in use for uplinks. That changed how I check a design against a brief.
 
-**Next step** · Reopen a saved copy and repeat the application checks. Pilot a narrower user policy in Finance, where the current rules still allow broad access towards servers and IoT devices.
+### What went wrong when I returned to the lab
 
-[Read the project retrospective and improvement plan](docs/lessons.md)
+In HR, a PC had a Finance address and an HR gateway. All four pings failed. I checked both ends of the link, corrected a VLAN mismatch and checked the router’s DHCP pool. After renewing their leases, three HR clients could each reach the gateway. I now check what a client actually received before changing the router.
+
+Finance taught me a different lesson. A ping worked after I corrected the backup link, but the primary link was still available. I had to [interrupt the primary and follow the forwarding port](docs/troubleshooting.md#following-the-backup-path) to show that the backup carried traffic.
+
+### What I now check after a change
+
+My first IoT filter left the portal accessible and the device list empty. Rolling back restored the devices. A camera packet showed me which connection I had missed. After correcting the rule, I checked that a test PC on the IoT network still could not connect to FTP. From Admin, I could see the camera image and operate the door and window.
+
+I came away with two questions to ask before tightening a rule. **What must keep working? What should fail?** For Finance, that meant downloading the file Admin had just published and seeing the server refuse a write from the same reader account.
+
+[Read the full retrospective](docs/lessons.md) · [How I recovered the mail service](docs/lessons.md#recovering-the-mail-service) · [What the tests still leave open](docs/lessons.md#what-remains-in-the-current-lab)
+
+## Key commands and why I used them
+
+| Command | Question it helped answer |
+|---|---|
+| `encapsulation dot1Q 70` | [How do two VLANs share a link?](docs/commands.md#one-link-for-two-networks) The tag identifies IoT traffic. |
+| `ip access-group IOT_IN in` | [Why did the camera disappear?](docs/commands.md#camera-registration) The first filter blocked registration traffic arriving from IoT. |
+| `show access-lists` | [What blocked Finance traffic to HR?](docs/commands.md#a-blocked-ping) The deny rule matched all four requests. |
+| `show spanning-tree vlan 10` | [Did the backup take over?](docs/commands.md#the-backup-path) The root port moved from Fa0/4 to Fa0/5 and back. |
+
+[Explore all six examples](docs/commands.md) · [HR addressing](docs/commands.md#an-hr-client-in-the-wrong-subnet) · [DNS and FTP checks](docs/commands.md#from-a-hostname-to-a-file)
+
+## Next steps
+
+Use the [29 December checks](docs/verification.md#service-checks-on-29-december) as a baseline for a narrower policy in Finance, where the current rules still allow broad access towards servers and IoT devices.
 
 ---
 

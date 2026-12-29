@@ -2,7 +2,7 @@
 
 # FTP file sharing and access control
 
-**26 December 2026 · Cisco Packet Tracer · Nine recorded checks**
+**26 and 29 December 2026 · Cisco Packet Tracer**
 
 Admin needed to publish a file that other departments could read. The access lists allowed clients to reach the shared server at `10.10.10.114`. The FTP service then decided which operations each account could perform. The clearest test came from Finance, where the same account could download a file but could not upload one.
 
@@ -35,8 +35,14 @@ A [fresh session rejected the removed account](../evidence/screenshots/ftp-defau
 |:---:|:---:|
 | [![Reader download completed, 146 bytes](../evidence/screenshots/ftp-download-retest.png)](../evidence/screenshots/ftp-download-retest.png) | [![Publisher upload completed, 146 bytes](../evidence/screenshots/ftp-upload-retest.png)](../evidence/screenshots/ftp-upload-retest.png) |
 
-**Evidence boundary.** The rejected write was recorded before the default account was removed. The two successful transfers above followed that removal. All three observations predate the 27 December uplink changes. The cropped terminal views use the device assignments in the test register.
+**26 December evidence.** The rejected write was recorded before the default account was removed. The two successful transfers above followed that removal. All three observations predate the 27 December uplink changes. The cropped terminal views use the device assignments in the test register.
 
-**Later network test** · On 28 December a temporary PC in VLAN 70 [timed out before the login prompt](../evidence/screenshots/iot-ftp-timeout.png). That connection tested network access from IoT. A fresh user transfer is still needed to confirm the service after migration. [Compare the two outcomes](iot-segmentation.md).
+**Later network test** · On 28 December a temporary PC in VLAN 70 [timed out before the login prompt](../evidence/screenshots/iot-ftp-timeout.png). That connection tested network access from IoT. [Compare the two outcomes](iot-segmentation.md).
 
-[All nine FTP checks](../evidence/file-transfer.csv) · [IoT integration and access control](iot.md) · [Remaining checks](lessons.md#what-remains-in-the-current-lab)
+## Transfer after migration
+
+On 29 December, Admin uploaded `test29.txt` to the shared server. The server listed **25 bytes**. Finance used the read-only account to download the file in passive mode. The local directory total rose from 223 to 248 bytes, and the operator confirmed that the text matched the Admin copy.
+
+In a new session, the same read-only account logged in successfully (230). Finance tried to upload a separate local file, `finance-upload-test.txt`. The server returned **550 Permission denied**. This distinguishes a file permission decision from the earlier connection timeout on VLAN 70.
+
+[29 December service register](../evidence/service-checks.csv) · [Nine checks from 26 December](../evidence/file-transfer.csv) · [IoT integration and access control](iot.md) · [Remaining checks](lessons.md#what-remains-in-the-current-lab)

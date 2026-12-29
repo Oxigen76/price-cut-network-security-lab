@@ -1,0 +1,14 @@
+date,source,service,operation,observed_result,evidence
+2026-12-29,Five user segments,DNS,Resolve price-cut.co.uk via 10.10.10.116,All five returned 10.10.10.117,Client output
+2026-12-29,Finance,HTTP,Open internal portal,Page responded,Operator report
+2026-12-29,Finance,HTTPS,Open internal portal,Page responded,Operator report
+2026-12-29,Finance to Admin,Email,Send a new message,Received in Admin,Operator report
+2026-12-29,Admin to Finance,Email,Reply to the message,Received in Finance,Operator report
+2026-12-29,Admin,FTP,Upload test29.txt,25 bytes transferred and listed on the server,Client output
+2026-12-29,Finance,FTP,Download test29.txt with read-only account,25 bytes transferred and listed locally,Client output
+2026-12-29,Finance,FTP,Compare text against Admin copy,Contents matched visually,Operator report
+2026-12-29,Finance,FTP,Upload finance-upload-test.txt with read-only account,Login succeeded. Server refused write with 550,Client output
+2026-12-29,Admin,IoT,View devices and camera on PC7,Three green registration indicators and camera image,Portal screenshot
+2026-12-29,Admin,IoT,Operate the window,Change visible in topology,Operator report
+2026-12-29,Admin,IoT,Operate the door,Door responded,Operator report
+2026-12-29,Admin,IoT,Restore initial device states,Restoration confirmed,Operator report

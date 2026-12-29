@@ -16,7 +16,7 @@ The router filters IPv4 arriving from five user segments and the IoT network. Th
 | Department trunks carry only VLANs 40 and 50. The inter-switch trunk carries the five user VLANs | Configured | [SW-ADMIN](../configs/sw-admin.cfg) · [DIST-SW1](../configs/dist-sw1.cfg) |
 | Servers and IoT devices are on separate routed VLANs | Configured and observed | [Trunk](../evidence/screenshots/server-iot-trunk.png) · [Gateways](../evidence/screenshots/server-iot-gateways.png) |
 | IOT_IN filters IPv4 entering Gi0/0/1.70 | Tested with a temporary PC, a camera packet and router counters | [Diagnosis and retest](iot-segmentation.md) |
-| FTP separates a publisher from a reader | Tested. The reader upload was refused | [FTP checks](ftp.md) |
+| FTP separates a publisher from a reader | Tested on 26 and 29 December. The reader upload was refused both times | [FTP checks](ftp.md) |
 | The default FTP account was removed | Tested. A new session was rejected | [Rejected login](../evidence/screenshots/ftp-default-rejected.png) |
 
 ## IoT policy
@@ -31,7 +31,7 @@ The [router export](../configs/r-pricecut.cfg) contains nine permits followed by
 | Echo requests to .129 and .114 | Four replies from each target |
 | Echo replies to the Admin subnet | Configured exception for diagnostics |
 
-The [final deny](../evidence/screenshots/iot-counters.png) recorded 36 packets in aggregate. This stateless list filters routed traffic from IoT. Traffic within one VLAN stays on the switch.
+On 28 December the [final deny](../evidence/screenshots/iot-counters.png) recorded 36 packets in aggregate. This stateless list filters routed traffic from IoT. Traffic within one VLAN stays on the switch.
 
 ## The most important gap
 
@@ -50,7 +50,7 @@ This is a proposed policy. No new Finance restrictions have been applied in the 
 | IoT management | Reserve the portal for Admin and restrict direct user access to devices | Check Finance denial alongside successful Admin control and device registration |
 | Department isolation | Preserve the existing user boundaries | Repeat the directional tests and compare router counters |
 
-Start with a fresh export and a rollback copy. Confirm the camera image after reopening, then compare application behaviour before extending the pilot to other segments.
+Use the [29 December service checks](verification.md#service-checks-on-29-december) as the baseline. Save a rollback copy before the pilot. Repeat the application checks and confirm the camera image before extending the policy to other segments.
 
 ## Other gaps
 

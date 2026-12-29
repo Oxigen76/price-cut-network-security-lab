@@ -2,27 +2,79 @@
 
 # What I learned from Price-Cut
 
-The most useful change in my approach was to decide what evidence would answer a question before running the next test. The lab changed how I read network results.
+In 2021, the university brief asked me to design a network for a fictional retailer. Four departments needed to share services while remaining separate. When I returned to Price-Cut in December 2026, I had an old report, a saved simulation and a chance to find out which parts of the design still worked. Some of my most useful lessons came from the changes that broke something.
 
-### A failed ping needs an explanation
+[University brief](#the-university-brief) · [Rebuilding the network](#rebuilding-the-network) · [Testing the controls](#testing-the-controls-i-added) · [Next steps](#what-remains-in-the-current-lab)
 
-The blocked clients did not time out. Their gateway answered with *Destination host unreachable*. A missing route can produce the same message, so the client output alone could not prove that the access list was responsible. I compared it with the router’s deny counter. For Finance to HR, [four unreachable replies](../evidence/screenshots/blocked-finance-hr.png) lined up with four matches on the expected rule. This made it possible to explain why that particular test passed. I also kept a separate check for shared services, since blocking every destination would have defeated the purpose of the network.
+## The university brief
 
-### A spare cable is only part of recovery
+The [case study](requirements.md) described a retailer with 72 computers, three printers, four departments and staff wireless. Finance needed access to shared files. Sales needed enough addresses for 52 PCs. Staff on wireless needed to reach servers while remaining separate from the departments. Those requirements gave me a reason to learn how subnet sizes, VLANs and routing fit together.
 
-The Finance access port was in the wrong VLAN on one end. Correcting that mismatch fixed the configuration, but a gateway ping could still travel over the healthy primary link. Following the switch from Fa0/4 to Fa0/5 and back showed how the path changed. That is why the recovery record includes the active port alongside the packet count.
+Take Sales. A /26 gives 62 usable addresses. With 52 PCs, a printer and a gateway, that leaves eight. The arithmetic worked. Counting switch ports later exposed a different constraint. Two of the 24 FastEthernet ports carried uplinks, leaving 22 for local devices. I had answered the addressing question and still had a [physical capacity problem](#from-a-classroom-model-to-a-physical-proposal).
 
-### Reaching a server and using it are separate checks
+The shared services also gave me two questions that I initially treated as one. Where should the router send a packet? Which users should be able to do something with it once it arrives? The file server eventually gave me a way to test both.
 
-Finance could read a shared file, yet its [upload failed with a permissions error](ftp.md). The [IoT portal](iot.md) raised a related question. Seeing the window listed established registration. Comparing the portal switch with the window in the topology showed that the control actually worked. For the next version, I would test who can issue each command as well as who can reach the server.
+## Rebuilding the network
 
-### A portal can load while its devices disappear
+The original report grouped DNS with IoT and web with email. Some department labels also conflicted. I used the brief to recover the intended behaviour, then checked interfaces, leases and switch ports to build the [current network map](design.md). The current lab has separate DNS, web and mail hosts. File sharing and IoT registration still share one host.
 
-The first IoT filter allowed web traffic, yet the device list disappeared. The deny counter gave me a reason to investigate. The [camera packet](iot-segmentation.md) supplied the missing detail. It showed a separate TCP connection to port 31000 on the registration server. I would now record normal device traffic before introducing a new filter, keep a rollback copy and check both the portal and a physical action in the simulation.
+The following examples come from the December 2026 session notes. Links point to selected captures and test records where available. Client addresses refer to the particular test session and can change with DHCP.
 
-### Evidence has a time and a scope
+### 22 December · an HR client with a Finance address
 
-The HR command window contained three successful pairs of pings. It did not show which link was active for the last pair. I kept the original record separate from that later screenshot. The same principle applies to the wireless test that lost one reply. A clean repeat is worth recording alongside the failed attempt.
+One HR PC had `10.10.10.69/28` and a gateway of `10.10.10.97`. It received no replies to four pings. The address belonged to the Finance subnet. A second HR PC also had an address outside HR, and a laptop had no usable Ethernet address.
+
+I found two things to check. The secondary link used VLAN 20 at the HR end and VLAN 1 at the distribution end. I corrected the distribution port. The router’s HR interface was already up, with the expected gateway and a DHCP pool for that subnet. I renewed the leases and checked each client again.
+
+The three clients received addresses ending in .102, .103 and .104. All three received four replies from the HR gateway. Assigning a static address to one PC would have left the other two clients and the DHCP question unresolved. I now compare the address, mask and gateway on more than one client when a department reports a fault.
+
+### 24–25 December · following the settings to the client
+
+Moving DNS to its own server left a Sales PC querying the old address. I could see the correct record on the new server while the PC kept timing out. After a lease renewal the client resolved the web name. I also found that the server DHCP pool advertised the IoT host as the gateway and omitted DNS. I corrected both options and checked the settings received by the devices.
+
+That experience changed my order of checks. I start with the settings the client received, ask the resolver for the name, then open the page by name. Each step answers a different question. The [29 December results](verification.md#service-checks-on-29-december) record name resolution in all five user segments and browser checks from Finance.
+
+### Recovering the mail service
+
+On 25 December, the simulator window became unavailable while I was preparing to test the return message. When I reopened the project, the mail settings I had just configured were missing. The cause of the interruption remains unknown.
+
+I rebuilt the server addressing, mail domain, accounts and client settings. Finance still failed to retrieve mail. Correcting the username resolved the POP3 login error. I sent a message from Admin and checked that the reply reached the Admin inbox. On 29 December I repeated the exchange starting from Finance.
+
+That interruption changed what I count as a checkpoint. A successful send is useful, a reply in the original inbox is stronger evidence, and a repeat from an identified saved copy answers a further question about recovery. The [eight matching exports](../configs/README.md) cover the network devices. Mail accounts and messages live elsewhere in the simulation.
+
+## Testing the controls I added
+
+### 25–26 December · deciding when failure means success
+
+For Finance to HR, the gateway returned [four unreachable replies](../evidence/screenshots/blocked-finance-hr.png). A missing route could produce a similar symptom. The [expected deny entry](../evidence/screenshots/acl-counters.png) recorded four matches, which gave me a reason to attribute this result to the rule. I tested both directions because a new request from HR enters the router through a different subinterface and meets a different access list. Five sampled clients gave me [20 directed tests](verification.md#isolation-between-users).
+
+The [file server](ftp.md) taught me to look at where a failure happened. Finance logged in, downloaded the file and could read the text. When I tried to upload a different file, the server refused the write. Later, the temporary IoT PC timed out before it even saw an FTP login prompt. Both attempts failed, but only the first showed an account permission decision.
+
+### 27 December · proving the backup carried traffic
+
+On 22 December I had corrected a [Finance VLAN mismatch](troubleshooting.md#a-finance-port-in-the-wrong-vlan). The gateway replied, and I still had a gap in the evidence. The working primary link could have carried every reply.
+
+Five days later I interrupted that primary link. Spanning tree moved the forwarding path from Fa0/4 to Fa0/5. Once the alternative settled, the client received four replies from its gateway and four from the web host. Restoring the link moved the root port back to Fa0/4. That sequence showed [how Finance recovered](troubleshooting.md#following-the-backup-path). It left the duration of the interruption and the fate of an existing session unmeasured.
+
+Wireless surprised me too. The trunk allowed VLAN 50, yet the second distribution switch reached the root through Admin. After a diagnostic restart the [direct path returned](troubleshooting.md#wireless-took-a-detour). I can explain how I identified the detour and verified recovery. The original cause is still unknown.
+
+### 27–29 December · breaking and restoring the IoT portal
+
+Moving the devices onto their own VLAN gave me a place to filter their traffic. The portal worked before I applied my first access list. With the list active, the page loaded but the door, window and camera disappeared. Removing the filter brought them back.
+
+The deny counter told me the router was dropping traffic. The [camera packet](../evidence/screenshots/iot-camera-packet.png) showed the missing detail. The camera opened a separate TCP connection to port 31000 on the registration server. I added permission for that destination and service, then reapplied the filter.
+
+I checked the result from both sides. The temporary IoT client still timed out when connecting to FTP on the same host. From Admin, I could [see the camera image](iot-segmentation.md#5-check-the-camera-from-admin), change the window in the topology and operate the door. I restored the initial device states afterwards.
+
+Next time I would record the normal device connections before designing the filter. I would also keep a working copy ready for rollback and choose a visible action, such as opening the window, as part of the acceptance test.
+
+## What I would report after the retest
+
+On 29 December the [wireless client received 32 replies from 32 requests](verification.md#connectivity-by-segment). That result belongs alongside the earlier lost reply. Finance also lost the first request to two hosts before both repeats succeeded. I kept the initial attempts in the record because the later successes cannot explain them.
+
+The most important unfinished question is what a user can initiate towards the servers and devices. The current lists permit broad access in that direction. For the [Finance pilot](security-review.md#proposed-finance-pilot), I would agree the required operations first, change one policy and repeat both the allowed and denied tests against the December results.
+
+[Explore the commands behind these decisions](commands.md)
 
 ## What the project adds to my portfolio
 
@@ -38,11 +90,11 @@ The HR command window contained three successful pairs of pings. It did not show
 
 | Priority | Next check | Evidence that would close it |
 |---|---|---|
-| 1 | Reopen a separate saved copy and compare it with the exports | Fresh interface, route, trunk, STP and ACL records. Verify the closed test port, review the old topology label and capture the camera image after filtering. |
-| 2 | Recheck applications before changing user access | DNS, HTTP and HTTPS, Finance–Admin mail, a file transfer with content verification and a fresh portal control check. |
-| 3 | Pilot the [proposed Finance policy](security-review.md#proposed-finance-pilot) | Compare permitted and denied operations, observe FTP data traffic, repeat all 20 user directions and confirm registration still works. |
-| 4 | Investigate intermittent wireless loss | Log the first and repeated probes, their destinations and timing. Retain failures and avoid attributing them to a cause without evidence. |
-| 5 | Review service settings | Check the resolver after reopening and verify any logging or time synchronisation claims with an actual event or timestamp. |
+| 1 | Pilot the [proposed Finance policy](security-review.md#proposed-finance-pilot) | Compare results with the [service baseline](verification.md#service-checks-on-29-december), observe FTP data traffic and check device registration. |
+| 2 | Repeat the full isolation matrix after policy changes | Record the 20 directed client tests alongside matching router counters. |
+| 3 | Confirm saved-file persistence | Identify the exact saved copy, reopen it and compare against the eight matched exports. Review the old topology label. |
+| 4 | Investigate intermittent loss if it recurs | Record initial and repeated probes with simulator events for the same time window. |
+| 5 | Review service settings | Verify logging and time synchronisation claims with an event and a timestamp. |
 | 6 | Reconcile the [assignment requirements](requirements.md) with the model | Account for all workstation ports and document a simulated external path with explicit policy tests if internet access is included. |
 
 ## From a classroom model to a physical proposal
