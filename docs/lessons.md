@@ -60,6 +60,8 @@ Wireless surprised me too. The trunk allowed VLAN 50, yet the second distributio
 
 ### 27–29 December · breaking and restoring the IoT portal
 
+The [pre-migration documentation](https://github.com/Oxigen76/price-cut-network-security-lab/tree/docs/security-evidence) shows the servers and IoT devices sharing a subnet. The [current design](design.md#address-plan) places the servers in VLAN 60 and the devices in VLAN 70.
+
 Moving the devices onto their own VLAN gave me a place to filter their traffic. The portal worked before I applied my first access list. With the list active, the page loaded but the door, window and camera disappeared. Removing the filter brought them back.
 
 The deny counter told me the router was dropping traffic. The [camera packet](../evidence/screenshots/iot-camera-packet.png) showed the missing detail. The camera opened a separate TCP connection to port 31000 on the registration server. I added permission for that destination and service, then reapplied the filter.
@@ -72,7 +74,7 @@ Next time I would record the normal device connections before designing the filt
 
 On 29 December the [wireless client received 32 replies from 32 requests](verification.md#connectivity-by-segment). That result belongs alongside the earlier lost reply. Finance also lost the first request to two hosts before both repeats succeeded. I kept the initial attempts in the record because the later successes cannot explain them.
 
-The most important unfinished question is what a user can initiate towards the servers and devices. The current lists permit broad access in that direction. For the [Finance pilot](security-review.md#proposed-finance-pilot), I would agree the required operations first, change one policy and repeat both the allowed and denied tests against the December results.
+A successful download tells me that the server can reply to Finance. It leaves open whether the server can start a new connection to that PC. I would [test from the servers first](security-review.md#proposed-server-vlan-tests), introduce one filter and repeat the same checks. Keeping the [Finance pilot](security-review.md#proposed-finance-pilot) separate would make it easier to identify which change affected a service.
 
 [Explore the commands behind these decisions](commands.md)
 
@@ -90,12 +92,13 @@ The most important unfinished question is what a user can initiate towards the s
 
 | Priority | Next check | Evidence that would close it |
 |---|---|---|
-| 1 | Pilot the [proposed Finance policy](security-review.md#proposed-finance-pilot) | Compare results with the [service baseline](verification.md#service-checks-on-29-december), observe FTP data traffic and check device registration. |
-| 2 | Repeat the full isolation matrix after policy changes | Record the 20 directed client tests alongside matching router counters. |
-| 3 | Confirm saved-file persistence | Identify the exact saved copy, reopen it and compare against the eight matched exports. Review the old topology label. |
-| 4 | Investigate intermittent loss if it recurs | Record initial and repeated probes with simulator events for the same time window. |
-| 5 | Review service settings | Verify logging and time synchronisation claims with an event and a timestamp. |
-| 6 | Reconcile the [assignment requirements](requirements.md) with the model | Account for all workstation ports and document a simulated external path with explicit policy tests if internet access is included. |
+| 1 | [Test connections from servers](security-review.md#proposed-server-vlan-tests), pilot a VLAN 60 inbound filter and retest | Compare results before and after filtering, check rule counters and repeat the shared service checks. |
+| 2 | Pilot the [proposed Finance policy](security-review.md#proposed-finance-pilot) | Compare results with the [service baseline](verification.md#service-checks-on-29-december), observe FTP data traffic and check device registration. |
+| 3 | Repeat the full isolation matrix after policy changes | Record the 20 directed client tests alongside matching router counters. |
+| 4 | Confirm saved-file persistence | Identify the exact saved copy, reopen it and compare against the eight matched exports. Review the old topology label. |
+| 5 | Investigate intermittent loss if it recurs | Record initial and repeated probes with simulator events for the same time window. |
+| 6 | Review service settings | Verify logging and time synchronisation claims with an event and a timestamp. |
+| 7 | Reconcile the [assignment requirements](requirements.md) with the model | Account for all workstation ports and document a simulated external path with explicit policy tests if internet access is included. |
 
 ## From a classroom model to a physical proposal
 

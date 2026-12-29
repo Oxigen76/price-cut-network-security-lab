@@ -39,6 +39,19 @@ On 28 December the [final deny](../evidence/screenshots/iot-counters.png) record
 
 The server subinterface Gi0/0/1.60 has no inbound list. The four servers share VLAN 60, and the registration and FTP services share one host. Traffic between those servers never crosses the router. These are observations from the configuration. Server-initiated connections to clients have not been tested.
 
+### Proposed server VLAN tests
+
+**Planned.** The December service checks started on user devices. A reply from a web server shows that it can answer a browser request. Whether that server can open a new connection to a workstation is a separate question.
+
+| Stage | What to do in Packet Tracer | Evidence to keep |
+|---|---|---|
+| Before filtering | From each of the four servers, test one client in Finance, HR, Sales, Admin and staff wireless. Start with ICMP and test a service where the client supports one. | Record the source, destination, protocol and observed outcome. Mark unsupported tests separately. |
+| Filter traffic from servers | Save a rollback copy. Identify required replies and any legitimate connections that servers must initiate. Apply a trial inbound ACL on `Gi0/0/1.60` with the Finance policy unchanged. | Keep the proposed rules, their order and the interface binding. Document any flows that a stateless ACL cannot distinguish. |
+| Repeat the same tests | Compare each result with the intended policy and the previous run. Check the matching rule counters and investigate unexpected timeouts. | Pair the endpoint result with the change in the relevant counter. A timeout alone leaves the cause unresolved. |
+| Recheck shared services | Repeat the [application checks](verification.md#service-checks-on-29-december). Include a mail round trip, an FTP download and refused write, and the camera image and device controls. | Record DNS and web results alongside the application outcomes. Roll back if a required service fails. |
+
+This filter would cover routed traffic entering from the server VLAN. Traffic between servers on the same VLAN stays outside its scope.
+
 ### Proposed Finance pilot
 
 This is a proposed policy. No new Finance restrictions have been applied in the documented configuration.

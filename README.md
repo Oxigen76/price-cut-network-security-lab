@@ -88,7 +88,13 @@ I came away with two questions to ask before tightening a rule. **What must keep
 
 ## Next steps
 
-Use the [29 December checks](docs/verification.md#service-checks-on-29-december) as a baseline for a narrower policy in Finance, where the current rules still allow broad access towards servers and IoT devices.
+The router has no inbound access list on the server VLAN. Connections initiated by servers towards user devices remain untested.
+
+1. **Test from the servers.** Record which connections each server can initiate towards a sample client in each department and on staff wireless.
+2. **Pilot an inbound filter on VLAN 60.** Define which traffic is required, including replies to clients, then apply the [proposed server policy](docs/security-review.md#proposed-server-vlan-tests) on a lab copy.
+3. **Repeat the tests.** Compare allowed and denied traffic with the original results. Recheck DNS, HTTP and HTTPS, email, FTP permissions and IoT controls against the [29 December results](docs/verification.md#service-checks-on-29-december).
+
+The [Finance pilot](docs/security-review.md#proposed-finance-pilot) covers the opposite direction. It would restrict which services Finance users can reach on the server and IoT networks.
 
 ---
 
