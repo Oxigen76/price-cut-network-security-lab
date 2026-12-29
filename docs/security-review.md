@@ -67,7 +67,7 @@ Use the [29 December service checks](verification.md#service-checks-on-29-decemb
 
 ## A note on passwords
 
-Price-Cut is a fictional company and every account exists only inside the simulator. The [FTP account screen](../evidence/screenshots/ftp-accounts.png) is shown in full, including its placeholder passwords, because it is the clearest record of the permissions.
+Price-Cut is a fictional company and every account exists only inside the simulator. The [FTP account screen and its caption](ftp.md#ftp-account-permissions) explain why the two example passwords are visible in this university lab.
 
 **A real password should never appear in a screenshot, a document or a repository.** The following practices apply to real systems.
 

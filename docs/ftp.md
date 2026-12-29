@@ -25,7 +25,13 @@ Finance first downloaded `ftp-test.txt` and opened it in the editor. The client 
 
 The simulator reported the same file size at both ends. The downloaded text was checked visually. Delete and rename were outside the test scope.
 
-The [final account screen](../evidence/screenshots/ftp-accounts.png) lists both accounts with their permissions: read, write and list for the publisher, read and list for the reader. Its placeholder passwords belong to the fictional lab. [A real password should never be shown this way](security-review.md#a-note-on-passwords).
+### FTP account permissions
+
+**University lab · Cisco Packet Tracer**
+
+The two passwords visible below are common examples used only for fictional accounts in this simulation. The screenshot shows how the publisher and reader permissions differ. [Always hide real passwords before sharing a screenshot.](security-review.md#a-note-on-passwords)
+
+[![Packet Tracer FTP permissions showing write access for the publisher and read and list access for the reader](../evidence/screenshots/ftp-accounts.png)](../evidence/screenshots/ftp-accounts.png)
 
 ## What changed after removing the default account?
 
